@@ -17,6 +17,8 @@ This section organizes software lifecycle guidance into the eight requested phas
 
 ## How to use the lifecycle
 
+The [visual prototype](../visual-preview/README.md#scope-sdlc-and-stlc-trace) includes a scoped eight-phase SDLC and STLC trace with a distinct browser verification boundary.
+
 Start from the problem and actual source state, then read the affected phase guides rather than assuming every change needs a full new project plan. A focused defect may return through analysis, implementation, and testing; a runtime change also needs deployment/recovery assessment. Feedback and failed checks can return work to an earlier phase.
 
 Use [project definition](../Project-Definition/README.md) for context and scope, [project management](../Project-Management/README.md) for backlog/decisions, and [sprints](../Sprints/README.md) for iteration records. These organize work; they do not establish completed execution by their existence.

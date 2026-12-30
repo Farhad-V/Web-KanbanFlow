@@ -10,6 +10,7 @@ Start here to find KanbanFlow's product definition, delivery guidance, planning 
 | --- | --- |
 | Understand the problem, goals, and product boundaries | [Project Definition](Project-Definition/README.md) |
 | Choose work and resolve priorities or policy questions | [Project Management](Project-Management/README.md) |
+| Explore the visual design and fixture-based workflow | [Interactive prototype and design system](visual-preview/README.md) |
 | Follow development, testing, and maintenance guidance | [SDLC](SDLC/README.md) |
 | Plan and review an agreed sprint | [Sprints](Sprints/README.md) |
 | Prepare or inspect a version and its verification | [Releases](Releases/README.md) |
