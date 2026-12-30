@@ -1,10 +1,10 @@
 # KanbanFlow
 
+[![KanbanFlow board preview — light mode, fictional sample data](docs/visual-preview/screenshots/board-light.jpg)](docs/visual-preview/README.md)
+
 ## Explore the interface
 
 An interactive, browser-only prototype follows the current application design with fictional workspace, project, board and task data. Explore task movement and WIP rejection, task editing, appearance modes and the semantic design system without starting the API.
-
-[![KanbanFlow board preview — light mode, fictional sample data](docs/visual-preview/screenshots/board-light.jpg)](docs/visual-preview/README.md)
 
 | Workspace overview | Dark board |
 | --- | --- |
