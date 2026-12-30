@@ -1,9 +1,5 @@
 # KanbanFlow
 
-KanbanFlow is a web application for organizing collaborative work into workspaces, projects, boards, columns, and tasks. It combines a Laravel API with a React and TypeScript interface, MySQL persistence, and Laravel Sanctum session authentication.
-
-The repository is named **Web-KanbanFlow**; the application name is **KanbanFlow**.
-
 ## Explore the interface
 
 An interactive, browser-only prototype follows the current application design with fictional workspace, project, board and task data. Explore task movement and WIP rejection, task editing, appearance modes and the semantic design system without starting the API.
@@ -19,6 +15,10 @@ An interactive, browser-only prototype follows the current application design wi
 [<img src="docs/visual-preview/screenshots/design-system.jpg" alt="Design system — source-grounded palette, typography and control states" width="720">](docs/visual-preview/README.md#design-system)
 
 The images are rendered from the checked-in prototype, not a production deployment. Clone/download the repository and open `docs/visual-preview/index.html` in a browser to interact; no account or API is used. For the actual Laravel/React application, [run the local demo](#run-the-local-demo).
+
+KanbanFlow is a web application for organizing collaborative work into workspaces, projects, boards, columns, and tasks. It combines a Laravel API with a React and TypeScript interface, MySQL persistence, and Laravel Sanctum session authentication.
+
+The repository is named **Web-KanbanFlow**; the application name is **KanbanFlow**.
 
 ## Start here
 
