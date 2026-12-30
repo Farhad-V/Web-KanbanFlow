@@ -10,6 +10,8 @@ Retained `resume-*` filenames refer to KanbanFlow resource interactions, not a r
 
 ## Design catalog
 
+For the design tokens, rendered example screens and the standalone interactive fixture, start with the [visual preview](../../visual-preview/README.md). This is separate from application verification.
+
 | Document | Focus |
 | --- | --- |
 | [Authentication and Authorization](authentication-and-authorization.md) | Resolve session and CSRF state |

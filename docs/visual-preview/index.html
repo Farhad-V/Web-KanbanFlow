@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>KanbanFlow · Interactive prototype</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="prototype.css">
+  <script defer src="prototype.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="app-bar">
+    <a class="brand" href="#dashboard" aria-label="KanbanFlow dashboard"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Kanban<span class="brand-accent">Flow</span></span></a>
+    <nav aria-label="Main navigation"><a href="#dashboard">Workspaces</a><a href="#design">Design system</a></nav>
+    <label class="theme-label">Appearance <select id="theme" aria-label="Color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>
+  </header>
+  <div class="prototype-note"><span class="demo-badge">Interactive prototype</span><span>Fictional data · In-memory state · No account or API connection</span><button id="reset" class="quiet" type="button">Reset demo</button></div>
+  <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+  <main id="content" tabindex="-1"></main>
+  <footer><strong>KanbanFlow</strong><span>Projects. People. Progress.</span><span class="foot-note">Prototype for the documented web application.</span></footer>
+  <dialog id="task-dialog" aria-labelledby="task-dialog-title">
+    <form id="task-form" method="dialog">
+      <div class="dialog-heading"><div><p class="meta" id="task-key">Task</p><h2 id="task-dialog-title">Edit task</h2></div><button type="button" class="secondary" id="close-task" aria-label="Close task">Close</button></div>
+      <label>Title<input id="task-title" required maxlength="160"></label>
+      <label>Description<textarea id="task-description" rows="3"></textarea></label>
+      <div class="form-grid"><label>Priority<select id="task-priority"><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select></label><label>Assigned to<select id="task-assignee"><option>Unassigned</option><option>Mira Chen</option><option>Jamie Lee</option><option>Sam Rivera</option></select></label><label>Due date<input id="task-due" type="date"></label><label>Column<select id="task-column"></select></label></div>
+      <label class="check"><input id="task-completed" type="checkbox"> Completed</label>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="form-actions"><button type="button" class="secondary" id="cancel-task">Cancel</button><button type="submit" class="primary">Save task</button></div>
+    </form>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

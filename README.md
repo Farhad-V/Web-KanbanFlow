@@ -4,8 +4,25 @@ KanbanFlow is a web application for organizing collaborative work into workspace
 
 The repository is named **Web-KanbanFlow**; the application name is **KanbanFlow**.
 
+## Explore the interface
+
+An interactive, browser-only prototype follows the current application design with fictional workspace, project, board and task data. Explore task movement and WIP rejection, task editing, appearance modes and the semantic design system without starting the API.
+
+[![KanbanFlow board preview — light mode, fictional sample data](docs/visual-preview/screenshots/board-light.jpg)](docs/visual-preview/README.md)
+
+| Workspace overview | Dark board |
+| --- | --- |
+| [![Workspace analytics preview](docs/visual-preview/screenshots/workspace.jpg)](docs/visual-preview/screenshots/workspace.jpg) | [![Dark mode board preview](docs/visual-preview/screenshots/board-dark.jpg)](docs/visual-preview/screenshots/board-dark.jpg) |
+
+**[Open the interactive prototype guide](docs/visual-preview/README.md)** · **[Design system and palette](docs/visual-preview/README.md#design-system)** · [Mobile board preview](docs/visual-preview/screenshots/board-mobile.jpg) · [Full color and component specimen](docs/visual-preview/screenshots/design-system.jpg)
+
+[<img src="docs/visual-preview/screenshots/design-system.jpg" alt="Design system — source-grounded palette, typography and control states" width="720">](docs/visual-preview/README.md#design-system)
+
+The images are rendered from the checked-in prototype, not a production deployment. Clone/download the repository and open `docs/visual-preview/index.html` in a browser to interact; no account or API is used. For the actual Laravel/React application, [run the local demo](#run-the-local-demo).
+
 ## Start here
 
+- [Interactive prototype and design system](docs/visual-preview/README.md)
 - [Run the local demo](#run-the-local-demo)
 - [Features](#features)
 - [Verification](#verification)
@@ -222,6 +239,7 @@ Nested-resource checks protect workspace/project/board/column/task relationships
 | [Project Definition](docs/Project-Definition/README.md) | Problem, goals, scope, stakeholders, constraints, and success criteria. |
 | [Project Management](docs/Project-Management/README.md) | Backlog, decisions, roadmap, quality/risk, traceability, and milestones. |
 | [SDLC](docs/SDLC/README.md) | Planning, requirements, analysis, design, implementation, testing, deployment, and maintenance. |
+| [Visual prototype, design system and SDLC/STLC trace](docs/visual-preview/README.md) | Rendered fixture journeys, source-grounded palette, interactive local review and scoped test evidence. |
 | [Sprints](docs/Sprints/README.md) | Planning, readiness/completion criteria, progress, review, and retrospective records. |
 | [Releases](docs/Releases/README.md) | Release history, preparation, verification, upgrades, and rollback. |
 | [Diagram guide](docs/diagram-guide.md) | Maintain PlantUML sources and rendered previews together. |
