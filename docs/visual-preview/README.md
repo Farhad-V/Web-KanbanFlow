@@ -1,6 +1,6 @@
 # KanbanFlow visual preview
 
-A source-grounded, self-contained interactive prototype of the KanbanFlow workflow. It follows the real application's `Dashboard → Workspace → Project → Board` structure and the material/light/dark design system in [DESIGN.md](../../DESIGN.md). The preview is separate from application code, uses fictional records only, and resets its in-memory state when refreshed. It never uses an authentication session, backend, database, network request, or user information.
+A source-grounded, self-contained interactive prototype of the KanbanFlow workflow. It follows the real application's `Dashboard → Workspace → Project → Board` structure and the material/light/dark design system in [DESIGN.md](../../DESIGN.md). The preview is separate from application code, uses fictional records with the portfolio author’s name only as the sample owner, and resets its in-memory state when refreshed. It never uses an authentication session, backend, database, network request, or personal account information.
 
 ## Try it locally
 
@@ -16,7 +16,7 @@ The desktop and narrow viewport versions share one UI implementation. Navigation
 
 ## Rendered prototype
 
-These are screenshots of this checked-in interactive prototype, not claims about a deployed instance or live account. Data and names are fictional.
+These are screenshots of this checked-in interactive prototype, not claims about a deployed instance or live account. All workflow records and other collaborators are fictional; Farhad Valizadegan is the portfolio author’s sample owner label, without contact information.
 
 | Desktop board (Light) | Desktop board (Dark) |
 | --- | --- |

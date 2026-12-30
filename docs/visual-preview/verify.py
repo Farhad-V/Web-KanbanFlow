@@ -20,6 +20,7 @@ with sync_playwright() as p:
     page.goto(url + "#board")
     expect(page.get_by_role("heading", name="Delivery board")).to_be_visible()
     assert page.locator("[data-task]").count() == 7
+    assert page.get_by_text("delivery-board · Created by Farhad Valizadegan · Dec 28, 2026").is_visible()
     if args.screenshots:
         page.screenshot(path=str(screens / "board-light.jpg"), type="jpeg", quality=86, full_page=True)
     # Reject an active task move into a full lane; then make capacity available.
@@ -73,12 +74,15 @@ with sync_playwright() as p:
         page.screenshot(path=str(screens / "design-system.jpg"), type="jpeg", quality=86, full_page=True)
     page.get_by_role("link", name="Workspaces", exact=True).first.click()
     expect(page.get_by_role("heading", name="Dashboard")).to_be_visible()
+    expect(page.get_by_text("Welcome back, Farhad Valizadegan.")).to_be_visible()
+    expect(page.locator(".account .avatar")).to_have_text("FV")
     page.locator("#workspace-search").fill("nothing matches")
     assert page.get_by_text("No workspace matches your search. Clear the query.").is_visible()
     assert not page.locator("#workspace-cards .card").is_visible()
     page.locator("#workspace-search").fill("")
     page.get_by_role("link", name="Open workspace", exact=True).click()
     expect(page.get_by_role("heading", name="Studio team")).to_be_visible()
+    expect(page.locator("#content").get_by_text("Farhad Valizadegan", exact=True)).to_be_visible()
     if args.screenshots:
         page.screenshot(path=str(screens / "workspace.jpg"), type="jpeg", quality=84, full_page=True)
     page.get_by_role("link", name="Open project →", exact=True).click()
