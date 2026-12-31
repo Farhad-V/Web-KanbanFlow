@@ -330,7 +330,7 @@ function CreateTaskForm({
             </label>
 
             {errorMessage && (
-                <p className="mt-4 border border-red-900 bg-red-950/40 p-3 text-sm text-red-400">
+                <p role="alert" className="mt-4 border border-red-900 bg-red-950/40 p-3 text-sm text-red-400">
                     {errorMessage}
                 </p>
             )}
