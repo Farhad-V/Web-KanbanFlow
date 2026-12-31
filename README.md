@@ -51,4 +51,4 @@ KanbanFlow is a full-stack collaboration application for managing projects and t
 
 ## License
 
-Proprietary software. Copyright (c) 2026 Farhad Valizadegan. All rights reserved. See [LICENSE](LICENSE) for terms and third-party rights.
+Project-owned software and documentation are licensed under the [MIT License](LICENSE). Copyright (c) 2026 Farhad Valizadegan. Third-party notices and earlier distribution terms are preserved; see [notices](THIRD_PARTY_NOTICES.md).
