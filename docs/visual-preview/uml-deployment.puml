@@ -1,0 +1,59 @@
+@startuml
+skinparam backgroundColor #0B1728
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #E8F0FB
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam ArrowColor #A6BED9
+skinparam ArrowFontColor #D3E5FA
+skinparam ArrowThickness 1.8
+skinparam titleFontColor #F4F7FF
+skinparam titleFontSize 25
+skinparam noteBackgroundColor #24354A
+skinparam noteBorderColor #F3BD70
+skinparam noteFontColor #F4E7CE
+skinparam packageBackgroundColor #112239
+skinparam packageBorderColor #5E7BA0
+skinparam packageFontColor #F4F7FF
+skinparam componentStyle uml2
+skinparam componentBackgroundColor #18334B
+skinparam componentBorderColor #75D5E9
+skinparam componentFontColor #F0F6FF
+skinparam interfaceBackgroundColor #22425A
+skinparam interfaceBorderColor #6FE4A9
+skinparam interfaceFontColor #E6F7EF
+skinparam nodeBackgroundColor #132A40
+skinparam nodeBorderColor #6FA5F4
+skinparam nodeFontColor #F1F6FF
+skinparam artifactBackgroundColor #21354E
+skinparam artifactBorderColor #C7A8F5
+skinparam artifactFontColor #F1E9FD
+skinparam databaseBackgroundColor #163F3A
+skinparam databaseBorderColor #6FE4A9
+skinparam databaseFontColor #E7FFF2
+skinparam stereotypeFontColor #A9C6EB
+skinparam stereotypeFontSize 13
+
+title KanbanFlow | UML Deployment
+top to bottom direction
+node "Local development workstation" <<device>> as Workstation {
+    node "Web browser" <<executionEnvironment>> as Browser #12354A {
+        artifact "React SPA\n(client-side execution)" as Client #164253
+    }
+    node "Node.js / Vite\nlocalhost:5173" <<executionEnvironment>> as Vite #203553 {
+        artifact "Frontend source + assets" as Frontend #253957
+    }
+    node "PHP / artisan serve\nlocalhost:8000" <<executionEnvironment>> as Php #30254C {
+        artifact "Laravel API application" as Backend #392D5B
+    }
+    node "MySQL engine\n127.0.0.1:3306" <<executionEnvironment>> as MySQL #143C38 {
+        artifact "kanbanflow\nrelational schema" as Schema #1E4A41
+    }
+    Browser -- Vite : HTTP / development assets
+    Browser -- Php : HTTP / JSON, session + XSRF
+    Php -- MySQL : PDO / SQL
+}
+caption Documented local setup only · CI uses SQLite for backend tests · Not a production deployment
+skinparam captionFontColor #C9D7E8
+skinparam captionFontSize 15
+@enduml

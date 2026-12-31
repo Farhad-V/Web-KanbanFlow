@@ -25,19 +25,25 @@ KanbanFlow is a full-stack collaboration application for managing projects and t
 - **Frontend:** React 19, TypeScript, React Router, Vite, Tailwind CSS, Axios, TanStack Query, dnd-kit, React Hook Form and Zod.
 - **Quality:** PHPUnit, SQLite, Node.js test runner, ESLint, GitHub Actions; Playwright/Chromium for prototype smoke checks.
 
-### System architecture
+### UML Deployment diagram
 
-[![System architecture: React browser, Laravel API and MySQL persistence with request and response boundaries](docs/visual-preview/architecture-system-dark.svg)](docs/SDLC/04-design/system-architecture-diagram.md)
+[![UML Deployment: local browser, Vite, PHP and MySQL execution environments and artifacts](docs/visual-preview/uml-deployment.svg)](docs/visual-preview/uml-deployment.svg)
 
-### Software architecture
+[PlantUML source](docs/visual-preview/uml-deployment.puml) · [Local topology and evidence](docs/local-setup.md)
 
-[![Software architecture: React feature components, query state, Laravel controllers, policies, Eloquent and side effects](docs/visual-preview/architecture-software-dark.svg)](docs/SDLC/04-design/component-diagram.md)
+### UML Component diagram
 
-### Task workflow and data integrity
+[![UML Component: React and Laravel components, dependencies and API interface](docs/visual-preview/uml-component.svg)](docs/visual-preview/uml-component.svg)
 
-[![Task movement: authorize, lock and recheck, apply WIP, then persist or recover from rejection](docs/visual-preview/architecture-workflow-dark.svg)](docs/SDLC/03-analysis/data-flow-diagram.md)
+[PlantUML source](docs/visual-preview/uml-component.puml) · [Component design](docs/SDLC/04-design/component-diagram.md)
 
-[ERD](docs/SDLC/04-design/data-model-and-erd.md) · [API contracts](docs/SDLC/04-design/route-and-request-contracts.md) · [Task controller](backend/app/Http/Controllers/Api/TaskController.php) · [Client movement recovery](frontend/src/features/columns/components/ColumnList.tsx)
+### UML Sequence diagram — move task
+
+[![UML Sequence: lifelines, authentication, move transaction, WIP and error recovery alternatives](docs/visual-preview/uml-sequence.svg)](docs/visual-preview/uml-sequence.svg)
+
+[PlantUML source](docs/visual-preview/uml-sequence.puml) · [Task movement source](backend/app/Http/Controllers/Api/TaskController.php) · [Client recovery](frontend/src/features/columns/components/ColumnList.tsx)
+
+[ERD](docs/SDLC/04-design/data-model-and-erd.md) · [API contracts](docs/SDLC/04-design/route-and-request-contracts.md) · [Earlier system overview](docs/visual-preview/architecture-system-dark.svg)
 
 ## Key decisions
 
