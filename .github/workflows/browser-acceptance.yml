@@ -18,7 +18,8 @@ concurrency:
 jobs:
   browser:
     name: MySQL and Chromium protected journeys
-    runs-on: ubuntu-latest
+    # Pin a host supported by the locked Chromium distribution.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     # Runner-only service. These are disposable fixture credentials, not
