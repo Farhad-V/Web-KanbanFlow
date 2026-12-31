@@ -10,12 +10,14 @@ A release record describes a particular source version and its reported validati
 
 ## Latest source tag
 
-[v1.1.1](v1.1.1.md) — 2026-10-10: membership security, session recovery, formatting/license corrections, and documentation. This source tag is separate from the historical GitHub Release records below.
+[v1.2.0](v1.2.0.md) — 2026-10-11: responsive workbench redesign, motion and session retry improvements. Its annotated tag resolves to source commit [`a37c3a3`](https://github.com/Farhad-V/Web-KanbanFlow/commit/a37c3a3c864a78b30ce10f0b0f8114c84c6811a0). The GitHub Release is separately published; neither identity proves deployment.
 
 ## Published release index
 
 | Version | Published UTC date | Main focus | Record |
 | --- | --- | --- | --- |
+| v1.2.0 | 2026-10-11 | Workbench UI, responsive motion, and session retry clarity. | [Local record](v1.2.0.md) · [GitHub release](https://github.com/Farhad-V/Web-KanbanFlow/releases/tag/v1.2.0) |
+| v1.1.1 | 2026-10-10 | Owner-only membership, session recovery, and regression coverage. | [Local record](v1.1.1.md) · [GitHub release](https://github.com/Farhad-V/Web-KanbanFlow/releases/tag/v1.1.1) |
 | v1.1.0 | 2026-10-07 | Light/Dark/System themes and broader UI/UX. | [Local record](v1.1.0.md) · [GitHub release](https://github.com/Farhad-V/Web-KanbanFlow/releases/tag/v1.1.0) |
 | v1.0.2 | 2026-10-06 | Session configuration, analytics refresh, and naming. | [Local record](v1.0.2.md) · [GitHub release](https://github.com/Farhad-V/Web-KanbanFlow/releases/tag/v1.0.2) |
 | v1.0.1 | 2026-10-06 | Privacy, authorization, ordering, and interactions. | [Local record](v1.0.1.md) · [GitHub release](https://github.com/Farhad-V/Web-KanbanFlow/releases/tag/v1.0.1) |
@@ -23,7 +25,7 @@ A release record describes a particular source version and its reported validati
 
 Dates are publication dates recorded by GitHub, not reconstructed implementation or decision dates. The older v0.1.0 tag exists but had no published release in the retrieved release list; no complete release claims are inferred from it.
 
-This index is maintained documentation, not a live GitHub feed. Verify current remote records when preparing a new release.
+The stable publication list and annotated tags were rechecked against GitHub on 2026-12-31. This index is maintained documentation, not a live feed. Run the [documentation checks](../diagram-guide.md#automated-documentation-checks) to compare publication dates and references again before a new release. Older release records preserve the evidence and publication boundaries recorded at the time.
 
 ## Release operations directory
 
@@ -101,7 +103,7 @@ Correct inaccurate notes explicitly; never silently retarget a published version
 
 ## Diagrams and related documentation
 
-Each document includes inline PlantUML, an editable source in [diagrams](diagrams/), and a GitHub-visible PNG preview. Update both source copies and regenerate previews when diagrams change.
+Where a record or guide includes a diagram, keep its inline PlantUML, editable source in [diagrams](diagrams/), and GitHub-visible PNG preview in agreement. Update both source copies and regenerate previews when diagrams change.
 
 Related guidance:
 

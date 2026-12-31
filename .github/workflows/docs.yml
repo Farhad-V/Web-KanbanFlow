@@ -1,0 +1,25 @@
+name: Documentation checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test documentation checker
+        run: python3 -B -m unittest discover -s scripts -p 'test_check_docs.py'
+      - name: Validate links, preview source metadata, and published release references
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_docs.py --verify-published
