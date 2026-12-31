@@ -1,0 +1,107 @@
+name: Isolated MySQL Verification
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mysql-verification-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  isolated-mysql:
+    name: MySQL contention and backup recovery
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: kanbanflow_ci_disposable
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: kanbanflow_ci_concurrency
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      APP_ENV: testing
+      APP_DEBUG: 'false'
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_DATABASE: kanbanflow_ci_concurrency
+      DB_USERNAME: root
+      DB_PASSWORD: kanbanflow_ci_disposable
+      DB_URL: ''
+      BCRYPT_ROUNDS: '4'
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+      BROADCAST_CONNECTION: 'null'
+      LOG_CHANNEL: single
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_mysql
+          coverage: none
+          tools: composer:v2
+      - name: Select isolated MySQL service port
+        run: echo "DB_PORT=${{ job.services.mysql.ports[3306] }}" >> "$GITHUB_ENV"
+      - name: Install backend
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          cp .env.example .env
+          php artisan key:generate
+          php -v
+          for file in tests/Integration/mysql-*.php; do php -l "$file"; done
+          git rev-parse HEAD
+      - name: Verify genuine MySQL lock contention
+        run: |
+          php artisan migrate --force
+          php tests/Integration/mysql-contention.php
+      - name: Rehearse database backup and restore
+        env:
+          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
+        run: |
+          set -euo pipefail
+          umask 077
+          isolated_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$isolated_dir"' EXIT
+          mysql_exec() {
+            docker exec -i -e MYSQL_PWD="$DB_PASSWORD" "$MYSQL_CONTAINER" mysql -u root "$@"
+          }
+          mysql_exec -e 'CREATE DATABASE kanbanflow_ci_backup_source; CREATE DATABASE kanbanflow_ci_backup_restored;'
+          DB_DATABASE=kanbanflow_ci_backup_source php artisan migrate --force
+          DB_DATABASE=kanbanflow_ci_backup_source php tests/Integration/mysql-backup-recovery.php seed "$isolated_dir/fixture.json"
+          start_backup="$(date +%s)"
+          docker exec -e MYSQL_PWD="$DB_PASSWORD" "$MYSQL_CONTAINER" mysqldump -u root \
+            --single-transaction --no-tablespaces --set-gtid-purged=OFF \
+            kanbanflow_ci_backup_source > "$isolated_dir/database.sql"
+          test -s "$isolated_dir/database.sql"
+          sha256sum "$isolated_dir/database.sql" > "$isolated_dir/database.sha256"
+          echo "Backup completed in $(( $(date +%s) - start_backup ))s; $(wc -c < "$isolated_dir/database.sql") bytes"
+          DB_DATABASE=kanbanflow_ci_backup_source php tests/Integration/mysql-backup-recovery.php advance-source "$isolated_dir/fixture.json"
+          sha256sum -c "$isolated_dir/database.sha256"
+          test "$(mysql_exec -Nse "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='kanbanflow_ci_backup_restored'")" = 0
+          start_restore="$(date +%s)"
+          mysql_exec kanbanflow_ci_backup_restored < "$isolated_dir/database.sql"
+          echo "Database import completed in $(( $(date +%s) - start_restore ))s"
+          DB_DATABASE=kanbanflow_ci_backup_restored php tests/Integration/mysql-backup-recovery.php restore-check "$isolated_dir/fixture.json"
+          echo "Restore plus application verification completed in $(( $(date +%s) - start_restore ))s"
