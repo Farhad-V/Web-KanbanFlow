@@ -25,7 +25,19 @@ KanbanFlow is a full-stack collaboration application for managing projects and t
 - **Frontend:** React 19, TypeScript, React Router, Vite, Tailwind CSS, Axios, TanStack Query, dnd-kit, React Hook Form and Zod.
 - **Quality:** PHPUnit, SQLite, Node.js test runner, ESLint, GitHub Actions; Playwright/Chromium for prototype smoke checks.
 
-[System architecture](docs/SDLC/04-design/system-architecture-diagram.md) · [Database and ERD](docs/SDLC/04-design/data-model-and-erd.md) · [API contracts](docs/SDLC/04-design/route-and-request-contracts.md)
+### System architecture
+
+[![System architecture: React browser, Laravel API and MySQL persistence with request and response boundaries](docs/visual-preview/architecture-system-dark.svg)](docs/SDLC/04-design/system-architecture-diagram.md)
+
+### Software architecture
+
+[![Software architecture: React feature components, query state, Laravel controllers, policies, Eloquent and side effects](docs/visual-preview/architecture-software-dark.svg)](docs/SDLC/04-design/component-diagram.md)
+
+### Task workflow and data integrity
+
+[![Task movement: authorize, lock and recheck, apply WIP, then persist or recover from rejection](docs/visual-preview/architecture-workflow-dark.svg)](docs/SDLC/03-analysis/data-flow-diagram.md)
+
+[ERD](docs/SDLC/04-design/data-model-and-erd.md) · [API contracts](docs/SDLC/04-design/route-and-request-contracts.md) · [Task controller](backend/app/Http/Controllers/Api/TaskController.php) · [Client movement recovery](frontend/src/features/columns/components/ColumnList.tsx)
 
 ## Key decisions
 
