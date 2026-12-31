@@ -2,7 +2,7 @@
 
 > **Policy amendment (2026-10-10):** Membership mutations are now owner-only; DEC-003/PB-001's bypass is fixed. Current guidance below reflects this rule; historical records retain their original scope. See [QA corrections](SDLC/06-testing/qa-corrections-2026-10-10.md) for the selected rule and regression evidence.
 
-Start here to find KanbanFlow's product definition, delivery guidance, planning records, and release evidence. For installation and the local demo, use the [project README](../README.md). For the recorded change history, use the [changelog](../CHANGELOG.md).
+Start here to find KanbanFlow's product definition, delivery guidance, planning records, and release evidence. For installation and the local demo, use the [local setup and troubleshooting](local-setup.md). For the recorded change history, use the [changelog](../CHANGELOG.md).
 
 ## Find the right document
 
@@ -10,6 +10,7 @@ Start here to find KanbanFlow's product definition, delivery guidance, planning 
 | --- | --- |
 | Understand the problem, goals, and product boundaries | [Project Definition](Project-Definition/README.md) |
 | Choose work and resolve priorities or policy questions | [Project Management](Project-Management/README.md) |
+| Install the actual application | [Local setup](local-setup.md) |
 | Explore the visual design and fixture-based workflow | [Interactive prototype and design system](visual-preview/README.md) |
 | Follow development, testing, and maintenance guidance | [SDLC](SDLC/README.md) |
 | Plan and review an agreed sprint | [Sprints](Sprints/README.md) |
