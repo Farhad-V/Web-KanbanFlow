@@ -336,23 +336,29 @@ test('real MySQL-backed protected journey, roles, WIP rollback, keyboard and the
       await owner.setViewportSize({width: 1440, height: 1100});
       let release;
       const gate = new Promise(resolve => { release = resolve; });
-      const delayed = async route => { await gate; await route.continue(); };
-      await owner.route('**/api/user', delayed);
+      let sessionMode = 'delay';
+      // Keep exactly one handler installed. Changing its mode after the observed
+      // state avoids unroute racing a pending continuation of a real request.
+      await owner.route('**/api/user', async route => {
+        const mode = sessionMode;
+        if (mode === 'delay') await gate;
+        if (mode === 'unavailable') await route.abort('failed');
+        else await route.continue();
+      });
       try {
         await owner.goto(SPA + '/dashboard');
         await expect(owner.getByRole('status').filter({hasText: 'Loading session'})).toBeVisible();
       } finally {
+        sessionMode = 'live';
         release();
       }
-      await owner.unroute('**/api/user', delayed);
       await expect(owner.getByRole('heading', {name: 'Dashboard', exact: true})).toBeVisible();
 
-      const unavailable = route => route.abort('failed');
-      await owner.route('**/api/user', unavailable);
+      sessionMode = 'unavailable';
       await owner.reload();
       await expect(owner.getByRole('alert').getByRole('heading', {name: 'Unable to check your session'})).toBeVisible();
       await testInfo.attach('session-retry', {body: await owner.screenshot(), contentType: 'image/png'});
-      await owner.unroute('**/api/user', unavailable);
+      sessionMode = 'live';
       await owner.getByRole('button', {name: 'Try again', exact: true}).click();
       await expect(owner.getByRole('heading', {name: 'Dashboard', exact: true})).toBeVisible();
 
