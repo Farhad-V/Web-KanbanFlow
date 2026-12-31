@@ -1,10 +1,19 @@
 name: Isolated MySQL Verification
 
 on:
-  workflow_call:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
+
+concurrency:
+  group: mysql-verification-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   isolated-mysql:
@@ -33,7 +42,6 @@ jobs:
       APP_DEBUG: 'false'
       DB_CONNECTION: mysql
       DB_HOST: 127.0.0.1
-      DB_PORT: ${{ job.services.mysql.ports[3306] }}
       DB_DATABASE: kanbanflow_ci_concurrency
       DB_USERNAME: root
       DB_PASSWORD: kanbanflow_ci_disposable
@@ -54,6 +62,8 @@ jobs:
           extensions: mbstring, pdo_mysql
           coverage: none
           tools: composer:v2
+      - name: Select isolated MySQL service port
+        run: echo "DB_PORT=${{ job.services.mysql.ports[3306] }}" >> "$GITHUB_ENV"
       - name: Install backend
         run: |
           composer install --no-interaction --prefer-dist --no-progress

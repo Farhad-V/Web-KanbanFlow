@@ -90,7 +90,3 @@ jobs:
 
       - name: Build frontend
         run: npm run build
-
-  mysql-isolated-verification:
-    name: Isolated MySQL Verification
-    uses: ./.github/workflows/mysql-isolated-verification.yml
