@@ -155,11 +155,11 @@ test('real MySQL-backed protected journey, roles, WIP rollback, keyboard and the
       await linkTo(owner, projectName).click();
       await expect(owner).toHaveURL(SPA + projectURL());
       await owner.getByLabel('Board name').fill(boardName);
-      await owner.getByLabel('Visibility', {exact: true}).selectOption('workspace');
+      await owner.getByLabel(/^Visibility/).selectOption('workspace');
       const board = await submit(owner, '/boards', owner.getByRole('button', {name: 'Create board'}));
       boardId = board.data.id;
       await owner.getByLabel('Board name').fill(privateName);
-      await owner.getByLabel('Visibility', {exact: true}).selectOption('private');
+      await owner.getByLabel(/^Visibility/).selectOption('private');
       const hidden = await submit(owner, '/boards', owner.getByRole('button', {name: 'Create board'}));
       privateId = hidden.data.id;
       await expect(linkTo(owner, privateName)).toBeVisible();
