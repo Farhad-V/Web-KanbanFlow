@@ -27,6 +27,10 @@ Dates are publication dates recorded by GitHub, not reconstructed implementation
 
 The stable publication list and annotated tags were rechecked against GitHub on 2026-12-31. This index is maintained documentation, not a live feed. Run the [documentation checks](../diagram-guide.md#automated-documentation-checks) to compare publication dates and references again before a new release. Older release records preserve the evidence and publication boundaries recorded at the time.
 
+## Candidate verification records (not releases)
+
+- [Candidate `469791aa9689`, 2026-12-31](candidates/469791aa9689.md) — exact integrated source evidence for the follow-up quality scope; automatic checks PASSED while the publication decision remains BLOCKED. The record's later documentation commit is distinct from the tested source SHA.
+
 ## Release operations directory
 
 | Document | Purpose |
@@ -34,6 +38,7 @@ The stable publication list and annotated tags were rechecked against GitHub on 
 | [Unreleased changes](unreleased.md) | Snapshot of later commits and working changes; distinguish them from published versions. |
 | [Release checklist](release-checklist.md) | Preparation, verification, publication, and final checks. |
 | [Verification template](verification-template.md) | Exact commit/environment evidence and known gaps. |
+| [Repeatable evidence collection](verification-template.md#repeatable-exact-candidate-collection) | Read-only candidate identity, package/lockfile, baseline/publication, and exact CI check ledger. |
 | [Upgrade and rollback](upgrade-and-rollback.md) | Compatibility, configuration, rebuild, data, and recovery boundaries. |
 | [Release notes template](release-notes-template.md) | User-visible changes, validation, upgrades, and limitations. |
 | [Version policy](../Project-Management/versioning-strategy.md) | Major/minor/patch assessment and metadata consistency. |
@@ -83,9 +88,9 @@ Use the verification template rather than copying old passing counts into a new 
 
 ## Current verification and automation limits
 
-The [CI workflow](../../.github/workflows/ci.yml) runs backend tests and frontend lint/build for main pushes and pull requests targeting main. It does not automatically publish tags/releases, deploy services, or restore data.
+The [application CI workflow](../../.github/workflows/ci.yml) runs backend tests, frontend session tests, lint and build. Separate workflows verify [isolated MySQL contention and database recovery](../../.github/workflows/mysql-isolated-verification.yml) and [documentation links/diagram metadata/published release references](../../.github/workflows/docs.yml). The [isolated browser acceptance workflow](../../.github/workflows/browser-acceptance.yml) separately verifies specified protected journeys and retains candidate-specific evidence. None of these workflows automatically publishes tags/releases, deploys services, or proves production recovery.
 
-Backend tests use [in-memory SQLite](../../backend/phpunit.xml). MySQL contention, browser usability, production operation, and recovery require relevant separate evidence. Static/build success alone cannot close those boundaries.
+Backend unit/feature tests use [in-memory SQLite](../../backend/phpunit.xml); they do not establish MySQL contention or browser usability. The isolated MySQL and browser workflows have their own bounded evidence. Production operation, target-specific backup/restore, and deployment still require separate authorization and verification.
 
 ## Known issue and historical qualifications
 
