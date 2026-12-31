@@ -34,9 +34,7 @@ function SummaryCard({
     );
 }
 
-function formatDate(
-    value: string | null,
-): string {
+function formatDate(value: string | null): string {
     if (!value) {
         return 'No due date';
     }
@@ -57,9 +55,7 @@ function formatDate(
     ).format(date);
 }
 
-function getTaskLocation(
-    task: Task,
-): string {
+function getTaskLocation(task: Task): string {
     const projectName =
         task.column?.board?.project?.name;
 
@@ -83,8 +79,7 @@ function TaskAnalyticsItem({
 }: {
     task: Task;
 }) {
-    const location =
-        getTaskLocation(task);
+    const location = getTaskLocation(task);
 
     return (
         <li className="analytics-task-row border-b border-slate-800 py-4">
@@ -121,25 +116,76 @@ function TaskAnalyticsItem({
     );
 }
 
+interface Metric {
+    label: string;
+    value: number;
+    valueClassName?: string;
+}
+
+interface MetricPanelProps {
+    title: string;
+    metrics: Metric[];
+}
+
+function MetricPanel({ title, metrics }: MetricPanelProps) {
+    return (
+        <article className="border border-slate-800 bg-slate-900 p-6">
+            <h3 className="text-lg font-bold">{title}</h3>
+            <dl className="mt-5 space-y-4">
+                {metrics.map((metric, index) => (
+                    <div
+                        key={metric.label}
+                        className={index === metrics.length - 1
+                            ? 'flex items-center justify-between'
+                            : 'flex items-center justify-between border-b border-slate-800 pb-3'}
+                    >
+                        <dt className="text-slate-400">{metric.label}</dt>
+                        <dd className={metric.valueClassName ?? 'font-semibold'}>
+                            {metric.value}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        </article>
+    );
+}
+
+interface TaskPanelProps {
+    title: string;
+    description: string;
+    emptyMessage: string;
+    tasks: Task[];
+}
+
+function TaskPanel({ title, description, emptyMessage, tasks }: TaskPanelProps) {
+    return (
+        <article className="border border-slate-800 bg-slate-900 p-6">
+            <h3 className="text-lg font-bold">{title}</h3>
+            <p className="mt-2 text-sm text-slate-400">{description}</p>
+
+            {tasks.length === 0 ? (
+                <p className="mt-5 py-2 text-sm text-slate-500">{emptyMessage}</p>
+            ) : (
+                <ul className="mt-5 space-y-3">
+                    {tasks.map((task) => (
+                        <TaskAnalyticsItem key={task.id} task={task} />
+                    ))}
+                </ul>
+            )}
+        </article>
+    );
+}
+
 function WorkspaceAnalyticsDashboard({
     workspaceId,
 }: WorkspaceAnalyticsDashboardProps) {
     const analyticsQuery = useQuery({
-        queryKey: [
-            'workspace-analytics',
-            workspaceId,
-        ],
-        queryFn: () =>
-            getWorkspaceAnalytics(
-                workspaceId,
-                {
-                    upcoming_limit: 10,
-                    assigned_limit: 10,
-                },
-            ),
-        enabled: Number.isInteger(
-            workspaceId,
-        ),
+        queryKey: ['workspace-analytics', workspaceId],
+        queryFn: () => getWorkspaceAnalytics(workspaceId, {
+            upcoming_limit: 10,
+            assigned_limit: 10,
+        }),
+        enabled: Number.isInteger(workspaceId),
         retry: false,
     });
 
@@ -159,65 +205,53 @@ function WorkspaceAnalyticsDashboard({
         );
     }
 
-    const analytics =
-        analyticsQuery.data;
+    const analytics = analyticsQuery.data;
+    const {
+        projects_by_status: projectsByStatus,
+        tasks_by_status: tasksByStatus,
+        tasks_by_priority: tasksByPriority,
+    } = analytics;
 
     const summaryCards = [
         {
             label: 'Members',
-            value:
-                analytics.summary.members,
-            description:
-                'Users with access to this workspace.',
+            value: analytics.summary.members,
+            description: 'Users with access to this workspace.',
         },
         {
             label: 'Projects',
-            value:
-                analytics.summary.projects,
-            description:
-                'Projects currently stored in this workspace.',
+            value: analytics.summary.projects,
+            description: 'Projects currently stored in this workspace.',
         },
         {
             label: 'Boards',
-            value:
-                analytics.summary.boards,
-            description:
-                'Kanban boards across workspace projects.',
+            value: analytics.summary.boards,
+            description: 'Kanban boards across workspace projects.',
         },
         {
             label: 'Tasks',
-            value:
-                analytics.summary.tasks,
-            description:
-                'Total active task records in the workspace.',
+            value: analytics.summary.tasks,
+            description: 'Total active task records in the workspace.',
         },
         {
             label: 'Open tasks',
-            value:
-                analytics.summary.open_tasks,
-            description:
-                'Tasks that have not been completed.',
+            value: analytics.summary.open_tasks,
+            description: 'Tasks that have not been completed.',
         },
         {
             label: 'Completed',
-            value:
-                analytics.summary.completed_tasks,
-            description:
-                'Tasks marked as completed.',
+            value: analytics.summary.completed_tasks,
+            description: 'Tasks marked as completed.',
         },
         {
             label: 'Overdue',
-            value:
-                analytics.summary.overdue_tasks,
-            description:
-                'Open tasks with due dates in the past.',
+            value: analytics.summary.overdue_tasks,
+            description: 'Open tasks with due dates in the past.',
         },
         {
             label: 'Due today',
-            value:
-                analytics.summary.due_today_tasks,
-            description:
-                'Open tasks scheduled for today.',
+            value: analytics.summary.due_today_tasks,
+            description: 'Open tasks scheduled for today.',
         },
     ];
 
@@ -234,256 +268,70 @@ function WorkspaceAnalyticsDashboard({
             </div>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {summaryCards.map(
-                    (card) => (
-                        <SummaryCard
-                            key={card.label}
-                            label={card.label}
-                            value={card.value}
-                            description={
-                                card.description
-                            }
-                        />
-                    ),
-                )}
+                {summaryCards.map((card) => (
+                    <SummaryCard
+                        key={card.label}
+                        label={card.label}
+                        value={card.value}
+                        description={card.description}
+                    />
+                ))}
             </div>
 
             <div className="mt-8 grid gap-6 lg:grid-cols-3">
-                <article className="border border-slate-800 bg-slate-900 p-6">
-                    <h3 className="text-lg font-bold">
-                        Projects by status
-                    </h3>
-
-                    <dl className="mt-5 space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                            <dt className="text-slate-400">
-                                Active
-                            </dt>
-
-                            <dd className="font-semibold">
-                                {
-                                    analytics
-                                        .projects_by_status
-                                        .active
-                                }
-                            </dd>
-                        </div>
-
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                            <dt className="text-slate-400">
-                                Completed
-                            </dt>
-
-                            <dd className="font-semibold">
-                                {
-                                    analytics
-                                        .projects_by_status
-                                        .completed
-                                }
-                            </dd>
-                        </div>
-
-                        <div className="flex items-center justify-between">
-                            <dt className="text-slate-400">
-                                Archived
-                            </dt>
-
-                            <dd className="font-semibold">
-                                {
-                                    analytics
-                                        .projects_by_status
-                                        .archived
-                                }
-                            </dd>
-                        </div>
-                    </dl>
-                </article>
-
-                <article className="border border-slate-800 bg-slate-900 p-6">
-                    <h3 className="text-lg font-bold">
-                        Tasks by status
-                    </h3>
-
-                    <dl className="mt-5 space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                            <dt className="text-slate-400">
-                                Open
-                            </dt>
-
-                            <dd className="font-semibold">
-                                {
-                                    analytics
-                                        .tasks_by_status
-                                        .open
-                                }
-                            </dd>
-                        </div>
-
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                            <dt className="text-slate-400">
-                                Completed
-                            </dt>
-
-                            <dd className="font-semibold">
-                                {
-                                    analytics
-                                        .tasks_by_status
-                                        .completed
-                                }
-                            </dd>
-                        </div>
-
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                            <dt className="text-slate-400">
-                                Overdue
-                            </dt>
-
-                            <dd className="font-semibold text-red-400">
-                                {
-                                    analytics
-                                        .tasks_by_status
-                                        .overdue
-                                }
-                            </dd>
-                        </div>
-
-                        <div className="flex items-center justify-between">
-                            <dt className="text-slate-400">
-                                Due today
-                            </dt>
-
-                            <dd className="font-semibold text-amber-300">
-                                {
-                                    analytics
-                                        .tasks_by_status
-                                        .due_today
-                                }
-                            </dd>
-                        </div>
-                    </dl>
-                </article>
-
-                <article className="border border-slate-800 bg-slate-900 p-6">
-                    <h3 className="text-lg font-bold">
-                        Tasks by priority
-                    </h3>
-
-                    <dl className="mt-5 space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                            <dt className="text-slate-400">
-                                Low
-                            </dt>
-
-                            <dd className="font-semibold">
-                                {
-                                    analytics
-                                        .tasks_by_priority
-                                        .low
-                                }
-                            </dd>
-                        </div>
-
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                            <dt className="text-slate-400">
-                                Medium
-                            </dt>
-
-                            <dd className="font-semibold">
-                                {
-                                    analytics
-                                        .tasks_by_priority
-                                        .medium
-                                }
-                            </dd>
-                        </div>
-
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                            <dt className="text-slate-400">
-                                High
-                            </dt>
-
-                            <dd className="font-semibold">
-                                {
-                                    analytics
-                                        .tasks_by_priority
-                                        .high
-                                }
-                            </dd>
-                        </div>
-
-                        <div className="flex items-center justify-between">
-                            <dt className="text-slate-400">
-                                Urgent
-                            </dt>
-
-                            <dd className="font-semibold text-red-400">
-                                {
-                                    analytics
-                                        .tasks_by_priority
-                                        .urgent
-                                }
-                            </dd>
-                        </div>
-                    </dl>
-                </article>
+                <MetricPanel
+                    title="Projects by status"
+                    metrics={[
+                        { label: 'Active', value: projectsByStatus.active },
+                        { label: 'Completed', value: projectsByStatus.completed },
+                        { label: 'Archived', value: projectsByStatus.archived },
+                    ]}
+                />
+                <MetricPanel
+                    title="Tasks by status"
+                    metrics={[
+                        { label: 'Open', value: tasksByStatus.open },
+                        { label: 'Completed', value: tasksByStatus.completed },
+                        {
+                            label: 'Overdue',
+                            value: tasksByStatus.overdue,
+                            valueClassName: 'font-semibold text-red-400',
+                        },
+                        {
+                            label: 'Due today',
+                            value: tasksByStatus.due_today,
+                            valueClassName: 'font-semibold text-amber-300',
+                        },
+                    ]}
+                />
+                <MetricPanel
+                    title="Tasks by priority"
+                    metrics={[
+                        { label: 'Low', value: tasksByPriority.low },
+                        { label: 'Medium', value: tasksByPriority.medium },
+                        { label: 'High', value: tasksByPriority.high },
+                        {
+                            label: 'Urgent',
+                            value: tasksByPriority.urgent,
+                            valueClassName: 'font-semibold text-red-400',
+                        },
+                    ]}
+                />
             </div>
 
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
-                <article className="border border-slate-800 bg-slate-900 p-6">
-                    <h3 className="text-lg font-bold">
-                        Upcoming tasks
-                    </h3>
-
-                    <p className="mt-2 text-sm text-slate-400">
-                        Open tasks ordered by their nearest due date.
-                    </p>
-
-                    {analytics.upcoming_tasks.length ===
-                    0 ? (
-                        <p className="mt-5 py-2 text-sm text-slate-500">
-                            No upcoming tasks were found.
-                        </p>
-                    ) : (
-                        <ul className="mt-5 space-y-3">
-                            {analytics.upcoming_tasks.map(
-                                (task) => (
-                                    <TaskAnalyticsItem
-                                        key={task.id}
-                                        task={task}
-                                    />
-                                ),
-                            )}
-                        </ul>
-                    )}
-                </article>
-
-                <article className="border border-slate-800 bg-slate-900 p-6">
-                    <h3 className="text-lg font-bold">
-                        Assigned to me
-                    </h3>
-
-                    <p className="mt-2 text-sm text-slate-400">
-                        Your open tasks in this workspace.
-                    </p>
-
-                    {analytics.assigned_to_me.length ===
-                    0 ? (
-                        <p className="mt-5 py-2 text-sm text-slate-500">
-                            No open tasks are assigned to you.
-                        </p>
-                    ) : (
-                        <ul className="mt-5 space-y-3">
-                            {analytics.assigned_to_me.map(
-                                (task) => (
-                                    <TaskAnalyticsItem
-                                        key={task.id}
-                                        task={task}
-                                    />
-                                ),
-                            )}
-                        </ul>
-                    )}
-                </article>
+                <TaskPanel
+                    title="Upcoming tasks"
+                    description="Open tasks ordered by their nearest due date."
+                    emptyMessage="No upcoming tasks were found."
+                    tasks={analytics.upcoming_tasks}
+                />
+                <TaskPanel
+                    title="Assigned to me"
+                    description="Your open tasks in this workspace."
+                    emptyMessage="No open tasks are assigned to you."
+                    tasks={analytics.assigned_to_me}
+                />
             </div>
         </section>
     );
