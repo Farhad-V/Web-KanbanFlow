@@ -81,6 +81,25 @@ Render only changed sources during a focused edit. A renderer upgrade may change
 
 Open the resulting image before committing. After pushing, check the document on GitHub for its preview and source links. Record unavailable checks honestly; a successful local render does not demonstrate a live GitHub preview or application behavior.
 
+## Automated documentation checks
+
+From the Git checkout root, use Python 3.10+ and Git (no Python packages or Java required). Fetch tags when using a shallow or tagless checkout. Stage new documentation and assets before checking so the same tracked-file inventory is tested as in CI.
+
+```sh
+git fetch --tags
+python scripts/check_docs.py
+python -B -m unittest discover -s scripts -p 'test_check_docs.py'
+python scripts/check_docs.py --verify-published
+```
+
+`check_docs.py` validates repository-relative Markdown links and images (including case, directory paths, and Markdown headings), reference definitions, and this repository's `blob/main` / `tree/main` URLs. It skips fenced code examples, unrelated external websites, historical commit/tag URLs, and non-Markdown fragments. It is a focused checker for the Markdown conventions used here, not a general CommonMark parser or a live website crawler.
+
+It checks inline PlantUML against its ordered source links, and compares each tracked `.puml` file with the source metadata embedded by PlantUML in its sibling PNG or SVG preview. Missing or stale metadata fails the check. The documented CLI-added Smetana layout directive and renderer version are normalized in PNG metadata; SVG metadata contains the diagram body without its outer `@startuml` / `@enduml` markers. This verifies source freshness, **not** visual correctness, renderer provenance, semantic accuracy, or unchanged image pixels. Render changed diagrams with the documented renderer and visually inspect the result as well.
+
+The offline release checks compare source tags, the latest-tag section, indexed release record links, and documentation navigation. `--verify-published` also fetches the published stable release list from the read-only GitHub REST API and checks the exact UTC publication dates. This needs network access; temporary HTTP 502/503/504 responses are retried at most twice. Unavailable remote data is a failed check, not a presumed pass. A local `GITHUB_TOKEN` may be supplied for rate limits, but is not required for this public repository. Historical tag-only versions and draft/prerelease records are not treated as published stable releases.
+
+The [Documentation checks workflow](../.github/workflows/docs.yml) runs the tests and the published-release comparison on pull requests and main pushes without touching application data, tags, or releases. It complements, rather than replaces, application tests and manual technical/visual review.
+
 ## Troubleshooting
 
 | Symptom | Action |

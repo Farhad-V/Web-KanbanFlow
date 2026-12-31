@@ -106,6 +106,8 @@ Recorded versions:
 | 1.0.1 | [Security and usability fixes](Releases/v1.0.1.md) |
 | 1.0.2 | [Login configuration and analytics corrections](Releases/v1.0.2.md) |
 | 1.1.0 | [UI improvements and light/dark themes](Releases/v1.1.0.md) |
+| 1.1.1 | [Owner-only membership and session recovery](Releases/v1.1.1.md) |
+| 1.2.0 | [Responsive workbench and reduced-motion support](Releases/v1.2.0.md) |
 
 ## Evidence and open issues
 
@@ -119,7 +121,7 @@ Treat planned checks, completed checks, and unavailable checks separately. Verif
 2. Keep behavior descriptions aligned with code and record proposed or historical behavior explicitly.
 3. Update this index when adding, moving, or removing a document; repair incoming relative links.
 4. Follow the [diagram guide](diagram-guide.md): keep PlantUML sources, embedded blocks, and rendered previews consistent.
-5. Check links, inspect changed diagrams, and review the diff before committing the related files together.
+5. Run the [automated documentation checks](diagram-guide.md#automated-documentation-checks), inspect changed diagrams, and review the diff before committing related files together.
 6. For release evidence, record real outcomes and exact revisions; leave unknown values pending.
 
 Application setup belongs in the root README, released changes in the changelog and version records, and working process guidance in the relevant category. Keep passwords, tokens, and personal account details out of all documentation.
