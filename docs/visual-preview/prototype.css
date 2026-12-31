@@ -135,3 +135,47 @@ footer strong{color:var(--heading)}.foot-note{margin-left:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 [hidden]{display:none!important}
+
+/* The established workbench palette also applies to the complete fixture journey. */
+.auth-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:1.1rem;align-items:start;margin:1.5rem auto;max-width:970px}
+.auth-card,.auth-story{padding:1.55rem 1.65rem;overflow-wrap:anywhere}
+.auth-card h1,.auth-story h1{margin-bottom:.55rem}
+.auth-card form{display:grid;gap:.85rem;margin:1.3rem 0}
+.auth-card label:not(.check){display:grid;gap:.35rem;font-size:.86rem;font-weight:650}
+.auth-card input:not([type=checkbox]){width:100%;min-width:0}
+.auth-card .password-line{display:flex;gap:.4rem;align-items:center}
+.auth-card .password-line input{flex:1}
+.auth-story .lead{font-size:1.06rem;margin:.75rem 0 1.15rem;max-width:54ch}
+.demo-accounts{display:grid;gap:.45rem;margin-top:.85rem}
+.demo-account{display:flex;align-items:center;text-align:left;gap:.65rem;min-height:57px;width:100%;background:var(--surface);border:1px solid var(--line-soft);border-radius:11px;padding:.53rem .65rem;color:var(--heading)}
+.demo-account>span:nth-child(2){min-width:0;flex:1}
+.demo-account small{display:block;color:var(--muted);font-size:.77rem;overflow-wrap:anywhere}
+.demo-account strong{display:block}
+.demo-account[aria-pressed=true]{border-color:var(--accent-line);background:var(--blue-tint)}
+.face{display:inline-block;background-image:url('fictional-team.webp');background-size:200% 200%;background-repeat:no-repeat;flex-shrink:0;width:36px;height:36px;border-radius:10px;border:1px solid var(--line-soft)}
+.face[data-face="0"]{background-position:0 0}.face[data-face="1"]{background-position:100% 0}.face[data-face="2"]{background-position:0 100%}.face[data-face="3"]{background-position:100% 100%}
+.face.tiny{width:25px;height:25px;border-radius:7px}
+.auth-story .panel{margin-top:1rem}
+.auth-mini-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.85rem 0}
+.auth-mini-board>div{background:var(--tray);padding:.55rem;border-radius:10px;border:1px solid var(--material-edge);min-width:0}
+.auth-mini-board strong,.auth-mini-board small{font-size:.69rem;display:block;overflow-wrap:anywhere}
+.auth-mini-board small{background:var(--surface);padding:.4rem;margin:.45rem 0 0;border-radius:7px;border:1px solid var(--line-soft)}
+.inline-row{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.card .inline-row{margin-top:.1rem}
+.card .inline-row button,.lane-controls button,.list-row button{font-size:.77rem;min-height:32px;padding:.25rem .55rem}
+.lane-controls{display:flex;gap:.35rem;flex-wrap:wrap;margin:.6rem 0}
+.list-row .inline-row{justify-content:flex-end}
+.form-note{margin-top:.7rem;font-size:.83rem;color:var(--muted)}
+.permission-note{padding:.75rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.84rem;margin-top:1rem}
+.comments-list{margin-bottom:1rem}
+#comment-list .list-row{display:block}
+#comment-list .list-row p{margin:.4rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#main-nav button{font-size:.78rem;min-height:32px}
+button.danger{color:var(--danger);background:var(--danger-surface);border:1px solid var(--danger-line)}
+.filter-area{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.filter-area input{margin:.65rem 0}
+.auth-card,.auth-story,.list-row,.card,.panel,.task-card{overflow-wrap:anywhere}
+@media(max-width:850px){.auth-grid{grid-template-columns:1fr;max-width:540px}.auth-card,.auth-story{padding:1.2rem}.auth-story{order:2}}
+@media(max-width:430px){.auth-card,.auth-story{padding:.85rem}.auth-mini-board>div{padding:.35rem}.list-row{flex-wrap:wrap}.list-row .inline-row{justify-content:flex-start}.demo-account{padding:.42rem}.password-line>button{padding:.4rem}.auth-mini-board{gap:.3rem}}
+
+.task-actions button{flex:none;white-space:nowrap}.task-actions select{width:auto;flex:1;min-width:0}.task-card .inline-row button{font-size:.75rem;min-height:30px;padding:.3rem .48rem;white-space:nowrap}

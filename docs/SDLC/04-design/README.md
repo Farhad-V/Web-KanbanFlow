@@ -2,6 +2,15 @@
 
 > **Policy amendment (2026-10-10):** Membership mutations are now owner-only; DEC-003/PB-001's bypass is fixed. Earlier open-policy text and diagrams below describe the preceding state. See [QA corrections](../06-testing/qa-corrections-2026-10-10.md) for the selected rule and regression evidence.
 
+## Numbered phase deliverables
+
+- [01 (HLD) High Level Design](01-(HLD)-High-Level-Design.md)
+- [02 (LLD) Low Level Design](02-(LLD)-Low-Level-Design.md)
+- [03 (UX) User Experience Design](03-(UX)-User-Experience-Design.md)
+- [04 (UI) User Interface Design](04-(UI)-User-Interface-Design.md)
+
+The established guides, diagrams, deliverable records and historical evidence below remain authoritative at their existing paths.
+
 ## Core deliverables
 
 - [Software Design Description (SDD)](Deliverables/01-Architecture/SDD.md)

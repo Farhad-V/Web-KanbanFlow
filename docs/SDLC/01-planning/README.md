@@ -6,6 +6,15 @@ Planning turns a product need into bounded work with explicit outcomes, scope, d
 
 This folder contains working guidance, not proof that planning has been completed for every feature or that production delivery has occurred. Planning can be revisited as requirements, implementation evidence, or priorities change.
 
+## Numbered phase deliverables
+
+- [01 (PC) Project Charter](01-(PC)-Project-Charter.md)
+- [02 (SS-WBS) Scope Statement and Work Breakdown Structure](02-(SS-WBS)-Scope-Statement-and-Work-Breakdown-Structure.md)
+- [03 (SBP) Schedule and Budget Plan](03-(SBP)-Schedule-and-Budget-Plan.md)
+- [04 (RQCP) Risk Quality and Communication Plan](04-(RQCP)-Risk-Quality-and-Communication-Plan.md)
+
+The established guides, diagrams, deliverable records and historical evidence below remain authoritative at their existing paths.
+
 ## Core deliverables
 
 - [Project plan](Deliverables/01-Scope/PROJECT-PLAN.md)
