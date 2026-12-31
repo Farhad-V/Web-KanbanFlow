@@ -967,7 +967,7 @@ function ColumnList({
 
     if (columnsQuery.isPending) {
         return (
-            <p className="mt-6 text-slate-400">
+            <p role="status" className="mt-6 text-slate-400">
                 Loading columns...
             </p>
         );
@@ -975,7 +975,7 @@ function ColumnList({
 
     if (columnsQuery.isError) {
         return (
-            <p className="mt-6 border border-red-900 bg-red-950/40 p-4 text-red-400">
+            <p role="alert" className="mt-6 border border-red-900 bg-red-950/40 p-4 text-red-400">
                 Unable to load columns.
             </p>
         );
@@ -1006,19 +1006,19 @@ function ColumnList({
             }
         >
             {errorMessage && (
-                <p className="mb-4 border border-red-900 bg-red-950/40 p-4 text-sm text-red-400">
+                <p role="alert" className="mb-4 border border-red-900 bg-red-950/40 p-4 text-sm text-red-400">
                     {errorMessage}
                 </p>
             )}
 
             {moveColumnMutation.isPending && (
-                <p className="mb-4 border border-blue-900 bg-blue-950/40 p-4 text-sm text-blue-300">
+                <p role="status" className="mb-4 border border-blue-900 bg-blue-950/40 p-4 text-sm text-blue-300">
                     Moving column...
                 </p>
             )}
 
             {moveTaskMutation.isPending && (
-                <p className="mb-4 border border-blue-900 bg-blue-950/40 p-4 text-sm text-blue-300">
+                <p role="status" className="mb-4 border border-blue-900 bg-blue-950/40 p-4 text-sm text-blue-300">
                     Moving task...
                 </p>
             )}
