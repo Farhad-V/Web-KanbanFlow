@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="72" viewBox="0 0 780 72" role="img" aria-labelledby="title description">
+  <title id="title">KanbanFlow technology skills</title>
+  <desc id="description">PHP, Laravel, Sanctum, MySQL, REST API, PHPUnit, React, TypeScript, Tailwind CSS, TanStack Query, dnd-kit, GitHub Actions</desc>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#ffffff">
+    <rect x="2" y="2" width="126" height="30" rx="6" fill="#344763"/><text x="65" y="22">PHP</text>
+    <rect x="132" y="2" width="126" height="30" rx="6" fill="#8c2839"/><text x="195" y="22">Laravel</text>
+    <rect x="262" y="2" width="126" height="30" rx="6" fill="#8c2839"/><text x="325" y="22">Sanctum</text>
+    <rect x="392" y="2" width="126" height="30" rx="6" fill="#214b65"/><text x="455" y="22">MySQL</text>
+    <rect x="522" y="2" width="126" height="30" rx="6" fill="#214b65"/><text x="585" y="22">REST API</text>
+    <rect x="652" y="2" width="126" height="30" rx="6" fill="#344763"/><text x="715" y="22">PHPUnit</text>
+    <rect x="2" y="38" width="126" height="30" rx="6" fill="#164c63"/><text x="65" y="58">React</text>
+    <rect x="132" y="38" width="126" height="30" rx="6" fill="#1d4d8c"/><text x="195" y="58">TypeScript</text>
+    <rect x="262" y="38" width="126" height="30" rx="6" fill="#164c63"/><text x="325" y="58">Tailwind CSS</text>
+    <rect x="392" y="38" width="126" height="30" rx="6" fill="#8a4826"/><text x="455" y="58">TanStack Query</text>
+    <rect x="522" y="38" width="126" height="30" rx="6" fill="#5b427b"/><text x="585" y="58">dnd-kit</text>
+    <rect x="652" y="38" width="126" height="30" rx="6" fill="#2e563c"/><text x="715" y="58">GitHub Actions</text>
+  </g>
+</svg>
