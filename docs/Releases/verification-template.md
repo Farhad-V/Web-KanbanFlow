@@ -6,7 +6,7 @@
 
 Use this template to record actual checks against a specific source candidate. It supports release review without turning historical counts, linked test files, or an unexecuted checklist into fresh evidence.
 
-Replace placeholders with observations. Pending checks remain pending. No reviewer, approval, date, environment, result, or deployment is inferred from the template itself.
+Replace placeholders with observations. Pending or unobserved checks remain BLOCKED; explicitly omitted/not-run checks remain SKIPPED with justification. No reviewer, approval, date, environment, result, or deployment is inferred from the template itself.
 
 ## Copyable record
 
@@ -39,7 +39,7 @@ Replace placeholders with observations. Pending checks remain pending. No review
 ## Check results
 | ID | Criterion/scenario or command | Tested SHA/environment | State | Evidence | Gap/next action |
 | --- | --- | --- | --- | --- | --- |
-| CHECK-001 | <Actual check> | <Exact identity> | <Pass/Fail/Blocked/Not run/Not applicable> | <Log/link/observation> | <Reason/action> |
+| CHECK-001 | <Actual check> | <Exact identity> | <PASSED/FAILED/SKIPPED/BLOCKED> | <Log/link/observation> | <Reason/action> |
 
 ## Persisted-state and failure observations
 <Accepted state, rejected actions, refresh behavior, relevant concurrency observations.>
@@ -73,13 +73,12 @@ Replace placeholders with observations. Pending checks remain pending. No review
 
 | State | Meaning |
 | --- | --- |
-| Pass | Expected behavior demonstrated for the recorded scope/environment. |
-| Fail | Observed result contradicts the criterion or check. |
-| Blocked | Required policy, prerequisite, or environment prevents execution. |
-| Not run | Check not executed; record reason and relevance. |
-| Not applicable | Check genuinely outside scope; provide the rationale. |
+| PASSED | Expected behavior demonstrated for the recorded scope/environment. |
+| FAILED | Observed result contradicts the criterion or check. |
+| SKIPPED | Explicitly skipped, not run by decision, or outside this scope; state the reason and relevance. |
+| BLOCKED | Required policy, evidence, prerequisite, environment, or successful run is missing, incomplete, unverified, or cancelled. |
 
-Do not label a skipped check Pass. Record flaky or inconsistent observations explicitly rather than hiding them through retries.
+Do not label a skipped check PASSED. Record flaky or inconsistent observations explicitly rather than hiding them through retries.
 
 ## Exact identity and reproducibility
 
@@ -87,14 +86,29 @@ Record full candidate SHA, actual environment, check command/scenario, and suppo
 
 A dirty working tree can differ from its recorded commit. Identify relevant pending changes instead of implying the commit alone describes what was tested. Preserve unrelated work and keep secrets out of logs.
 
+## Repeatable exact-candidate collection
+
+Use [the read-only collector](../../scripts/collect_release_evidence.py) with Python 3.10+ and Git in a complete clone, after the intended integrated commit and its main push CI have completed. Run from the repository root; replace the placeholders with the actual full source SHA and previous published stable tag. Fetch complete history first if the clone is shallow.
+
+```sh
+git fetch --tags origin
+git rev-parse origin/main
+python -B -m unittest discover -s scripts -p 'test_*.py'
+python scripts/collect_release_evidence.py --candidate FULL_SOURCE_SHA --baseline vX.Y.Z
+```
+
+If a new version/tag has genuinely been selected, supply `--proposed-tag vX.Y.Z` as a read-only comparison. The script does not create, move, push, or publish tags, alter releases, or deploy. It checks observed local/remote tags and visible releases; an authorized owner must confirm non-public draft reservations separately. It reads pinned Git objects (rather than potentially dirty worktree files), verifies baseline ancestry and its identity as the latest observed stable release, records exact lockfile/source identities and version alignment, checks remote main and stable publication identity, and obtains exact main push run, attempt, job, and step states from the public GitHub REST API. Browser evidence retention additionally requires observed nonempty, unexpired artifact metadata from the matching run; a successful upload step alone is insufficient. It does not silently substitute an earlier success or a PR run. A local `GITHUB_TOKEN` may be supplied for rate limits; do not paste it into notes or commit it. An unavailable query yields a BLOCKED observation, not a presumed pass. No secrets or dependencies need be downloaded by this collector.
+
+Capture its Markdown output in an explicitly dated [candidate record](README.md) if a record is needed, then add manual scope/compatibility, approval, and target environment assessments. A nonzero exit indicates missing/failed collection checks or invalid inputs; zero establishes only the specified automatic evidence, never release approval. A stored record refers to the source SHA tested **before** its own later documentation commit. Rerun against the exact integrated source to be published if any changes follow. Update the collector's explicit workflow/job/step mappings when actual CI definitions change; absent expected steps fail closed.
+
 ## Automated check evidence
 
 | Area | Typical KanbanFlow evidence | Limit |
 | --- | --- | --- |
 | Backend | php artisan test, counts, result, relevant assertions. | [SQLite test configuration](../../backend/phpunit.xml) does not prove MySQL contention. |
-| Frontend lint | npm run lint result. | Static checks do not establish runtime behavior. |
+| Frontend lint and session regression | npm run lint and npm test results. | Static and controlled session checks do not establish runtime behavior. |
 | Type/build | npm run build result and relevant output. | Build success does not prove accessibility or production operation. |
-| CI | Exact run/job links, head SHA, and final conclusion. | [Workflow](../../.github/workflows/ci.yml) covers backend and frontend checks, not all runtime boundaries. |
+| CI | Exact main push run, attempt, job and critical step states. | [Application workflow](../../.github/workflows/ci.yml), [isolated MySQL workflow](../../.github/workflows/mysql-isolated-verification.yml), [browser acceptance workflow](../../.github/workflows/browser-acceptance.yml) and [documentation workflow](../../.github/workflows/docs.yml) cover separate boundaries; none proves production deployment. |
 
 Counts are context rather than complete requirement coverage. Historical results in [release records](README.md) must stay identified as historical.
 
@@ -125,7 +139,7 @@ Use [documentation traceability](../Project-Management/documentation-traceabilit
 
 ## Known issues and review decisions
 
-Keep the manager remove/re-add membership loophole open until DEC-003 and regression-verified enforcement close it. A general passing suite does not by itself prove closure.
+The dated DEC-003/PB-001 correction records the owner-only enforcement and closes the historical remove/re-add loophole; verify relevant authorization behavior for any later candidate. A general passing suite does not by itself prove absence of a new regression.
 
 Record residual security, integrity, operational, and usability risks with impact and next action. Review decisions must be actual decisions; do not fabricate acceptance of a gap.
 

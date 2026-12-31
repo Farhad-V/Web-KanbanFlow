@@ -20,7 +20,7 @@ This document is a template, not a completed release or deployment record. No ve
 | Publication authorization | Actual scope and evidence. |
 | Known issues | Residual defects and verification gaps. |
 
-Use the [verification template](verification-template.md) for detailed evidence.
+Use the [verification template](verification-template.md) for detailed evidence and the [read-only candidate collector](verification-template.md#repeatable-exact-candidate-collection) to produce the initial source identity and fresh CI ledger. Agree the target/source scope first; collection never implies authorization to publish or deploy.
 
 ## 1. Scope and compatibility
 
@@ -36,8 +36,9 @@ A commit prefix or file count does not determine version significance. Record th
 
 ## 2. Metadata and release notes
 
-- [ ] Align frontend package and relevant lockfile version metadata.
-- [ ] Update README version and changelog.
+- [ ] Align frontend package and lockfile root versions and dependency declarations; review the Composer and browser test lockfiles.
+- [ ] Record SHA-256 hashes and relevant locked dependency versions from the exact candidate (not working-tree copies).
+- [ ] Align version references in README where present and update the changelog for the agreed version.
 - [ ] Prepare notes describing changed behavior rather than only commit titles.
 - [ ] State fresh validation and distinguish it from historical results.
 - [ ] Document migration/configuration/dependency and rebuild/restart effects.
@@ -59,17 +60,17 @@ If source or metadata changes after verification, assess the new commit and reru
 ## 4. Automated verification
 
 - [ ] Run relevant backend tests in an isolated test configuration.
-- [ ] Run frontend lint.
+- [ ] Run frontend lint and session regression tests.
 - [ ] Run frontend build, including TypeScript checks.
-- [ ] Confirm applicable CI jobs passed on the exact integrated candidate.
+- [ ] Confirm applicable main push CI workflows, jobs, and critical check steps completed successfully on the exact integrated candidate; do not substitute a PR run or earlier successful commit.
 - [ ] Record command, environment, result, and evidence.
-- [ ] Classify failures and skipped required checks explicitly.
+- [ ] Classify each result independently as PASSED, FAILED, SKIPPED, or BLOCKED and explain every non-pass; do not copy previous counts.
 
-Current [CI](../../.github/workflows/ci.yml) runs backend tests and frontend lint/build on main pushes and pull requests into main. [Backend tests](../../backend/phpunit.xml) use in-memory SQLite; this does not establish MySQL contention.
+Current [application CI](../../.github/workflows/ci.yml) runs backend tests, frontend session tests, lint, and build. [Backend tests](../../backend/phpunit.xml) use in-memory SQLite; the separate [isolated MySQL workflow](../../.github/workflows/mysql-isolated-verification.yml) covers bounded contention and database recovery. Use the [isolated browser acceptance workflow](../../.github/workflows/browser-acceptance.yml) for its [demonstrated protected journeys](../SDLC/06-testing/browser-acceptance.md) and the [documentation workflow](../../.github/workflows/docs.yml) for link, diagram-source, and release-reference checks. These are non-deploying checks; target-specific verification remains separate.
 
 ## 5. Affected runtime and risk checks
 
-Apply checks proportionate to the release. Mark genuinely unaffected items not applicable with a reason.
+Apply checks proportionate to the release. Mark genuinely unaffected items SKIPPED/not applicable with a reason.
 
 - [ ] Authentication and session configuration, including failure/expiry paths.
 - [ ] Backend direct and nested-resource authorization.
@@ -97,10 +98,10 @@ Use [documentation traceability](../Project-Management/documentation-traceabilit
 - [ ] Review demonstrated criteria and remaining risks.
 - [ ] Record an explicit decision for unmet criteria rather than marking them passed.
 - [ ] Confirm authorization for tag/release publication.
-- [ ] Confirm the intended version is unused locally and remotely.
+- [ ] Confirm the intended version is unused locally and remotely; verify the preceding published tag resolves to the recorded ancestor commit and its actual GitHub Release.
 - [ ] Confirm the exact candidate identity and final notes.
 
-Readiness is pending when required policy or evidence is missing. A documentation update alone does not resolve an authorization defect.
+Record the final decision explicitly, including the owner's acceptance or refusal and any residual risk. Readiness is BLOCKED when required policy or evidence is missing. A documentation update alone does not resolve an authorization defect.
 
 ## 8. Tag and publish
 
@@ -135,7 +136,7 @@ An error message alone may not establish final remote state. Do not reset or rec
 
 ## Deployment and recovery boundary
 
-Deployment is separate from source publication and requires environment-specific authorization and checks. Before deployment claims, assess configured URLs/cookies, compatible assets/data, smoke checks, backup protection, and recovery evidence.
+The isolated database rehearsal proves recovery of its disposable test fixture, not a deployed installation, production data volume, file storage, keys, retention, off-site encryption, or RPO/RTO. Deployment is separate from source publication and requires environment-specific authorization and checks. Before deployment claims, assess configured URLs/cookies, compatible assets/data, smoke checks, backup protection, and recovery evidence.
 
 Read [upgrade and rollback guidance](upgrade-and-rollback.md). Code rollback does not restore records or automatically undo migrations. Older versions may reintroduce security defects.
 
