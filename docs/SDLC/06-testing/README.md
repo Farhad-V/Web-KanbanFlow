@@ -2,6 +2,15 @@
 
 > **Policy amendment (2026-10-10):** Membership mutations are now owner-only; DEC-003/PB-001's bypass is fixed. Current guidance below reflects this rule; historical records retain their original scope. See [QA corrections](qa-corrections-2026-10-10.md) for the selected rule and regression evidence.
 
+## Numbered phase deliverables
+
+- [01 (PI) Planning and Integration](01-(PI)-Planning-and-Integration.md)
+- [02 (SA) System and Acceptance](02-(SA)-System-and-Acceptance.md)
+- [03 (PS) Performance and Security](03-(PS)-Performance-and-Security.md)
+- [04 (UX) User Experience](04-(UX)-User-Experience.md)
+
+The established guides, diagrams, deliverable records and historical evidence below remain authoritative at their existing paths.
+
 ## Core deliverables
 
 - [STLC test plan](Deliverables/01-Planning/STLC-TEST-PLAN.md)

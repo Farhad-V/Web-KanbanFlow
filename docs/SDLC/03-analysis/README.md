@@ -6,6 +6,15 @@ Analysis connects agreed requirements to an evidence-based understanding of affe
 
 This folder provides investigation guides and conceptual models. It does not establish a newly reproduced defect, complete security audit, exact physical database schema, or fresh application test result.
 
+## Numbered phase deliverables
+
+- [01 (FS) Feasibility Study](01-(FS)-Feasibility-Study.md)
+- [02 (CSA) Current System Analysis](02-(CSA)-Current-System-Analysis.md)
+- [03 (PDM) Process and Data Models](03-(PDM)-Process-and-Data-Models.md)
+- [04 (SP) System Proposal](04-(SP)-System-Proposal.md)
+
+The established guides, diagrams, deliverable records and historical evidence below remain authoritative at their existing paths.
+
 ## Core deliverables
 
 - [System analysis](Deliverables/01-Models/SYSTEM-ANALYSIS.md)

@@ -13,7 +13,7 @@
   <a class="skip" href="#content">Skip to content</a>
   <header class="app-bar">
     <a class="brand" href="#dashboard" aria-label="KanbanFlow dashboard"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Kanban<span class="brand-accent">Flow</span></span></a>
-    <nav aria-label="Main navigation"><a href="#dashboard">Workspaces</a><a href="#design">Design system</a></nav>
+    <nav id="main-nav" aria-label="Main navigation"></nav>
     <label class="theme-label">Appearance <select id="theme" aria-label="Color theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>
   </header>
   <div class="prototype-note"><span class="demo-badge">Interactive prototype</span><span>Fictional data · In-memory state · No account or API connection</span><button id="reset" class="quiet" type="button">Reset demo</button></div>
@@ -31,6 +31,8 @@
       <div class="form-actions"><button type="button" class="secondary" id="cancel-task">Cancel</button><button type="submit" class="primary">Save task</button></div>
     </form>
   </dialog>
+  <dialog id="resource-dialog" aria-labelledby="resource-title"><form id="resource-form"><div class="dialog-heading"><h2 id="resource-title">Manage fixture</h2><button class="secondary" type="button" data-close="resource-dialog">Close</button></div><div id="resource-fields"></div><p id="resource-error" class="form-error" role="alert" hidden></p><div class="form-actions"><button class="secondary" type="button" data-close="resource-dialog">Cancel</button><button class="primary" type="submit" id="resource-save">Save</button></div></form></dialog>
+  <dialog id="comments-dialog" aria-labelledby="comment-title"><div class="dialog-heading"><h2 id="comment-title">Task discussion</h2><button class="secondary" data-close="comments-dialog">Close</button></div><div id="comment-list"></div><form id="comment-form"><label>Comment<textarea id="comment-body" rows="3" required maxlength="2000"></textarea></label><div class="form-actions"><button type="submit" class="primary" id="comment-save">Post comment</button></div></form></dialog>
   <div id="notice" role="status" aria-live="polite"></div>
 </body>
 </html>

@@ -1,27 +1,38 @@
 # KanbanFlow visual preview
 
-A source-grounded, self-contained interactive prototype of the KanbanFlow workflow. It follows the real application's `Dashboard → Workspace → Project → Board` structure and the material/light/dark design system in [DESIGN.md](../../DESIGN.md). The preview is separate from application code, uses fictional records with the portfolio author’s name only as the sample owner, and resets its in-memory state when refreshed. It never uses an authentication session, backend, database, network request, or personal account information.
+A source-grounded, self-contained interactive prototype of the KanbanFlow workflow. It follows the real application's Home → Sign in/Register → Dashboard → Workspace → Project → Board structure and the material/light/dark design system in [DESIGN.md](../../DESIGN.md). The preview is separate from application code. It uses fictional records with the portfolio author's name only as a **sample owner label**, and generated fictional portraits reused from the portfolio demonstration artwork. The portraits are not depictions of the named people.
 
-## Try it locally
+[**Open the static interactive prototype**](https://farhad-v.github.io/Web-KanbanFlow/) or open [index.html](index.html) after cloning. The local version works offline without dependencies, no build, no account, no backend or database. All changes—including sign-in and registration—use in-memory fixtures, reset on reload, and never reach a server. Never enter real credentials.
 
-After cloning or downloading the repository, open [index.html](index.html) from this directory in a modern browser. It requires no build, dependencies, account, or server. GitHub displays the HTML source rather than executing it, so run the checked-out copy. This is not a hosted application.
+## Guided walkthrough
 
-1. Open the **Workspaces** navigation and follow the sample workspace and project to the board.
-2. On the board, drag a task or select a destination from its **Move to…** field; try a lane that has reached its WIP limit. The prototype rejects the move and retains the original task location.
-3. Complete an active task to free capacity. Reopen is still subject to the active-task limit. Completed tasks may move without consuming active-task capacity.
-4. Open a task title to edit its fixture fields, or add a new task. Try **Detailed** and **Overview**.
-5. Switch **Appearance** between Light, Dark and System. Open **Design system** to inspect live swatches, typography, controls and status examples. **Reset demo** restores the starting fixture, without changing application data.
+| Sample account | Email | Workspace role |
+| --- | --- | --- |
+| Farhad | owner@example.test | Owner |
+| Jamie | manager@example.test | Manager |
+| Sam | member@example.test | Member |
+| Nina | viewer@example.test | Viewer |
 
-The desktop and narrow viewport versions share one UI implementation. Navigation, pointer movement, the native select movement alternative, editing, board view and theme switching operate within the local fixture. No implementation parity is claimed for server authorization, async query state, persistence, same-column ordering, real-time collaboration, comments, notifications or analytics beyond the local examples.
+Password for all four fictional accounts: **demo-only**. Choose a sample account to populate the form, then **Sign in**.
+
+1. Open a workspace, then a project, then a board. Search resources and see empty states. Owners can create/edit/delete workspaces and manage members; managers may maintain projects and boards without membership administration.
+2. Open **Delivery board**. Try dragging a card, choosing a destination from **Move to…**, ordering cards/columns, and creating/editing/deleting resources. A move into a full active-task WIP lane is rejected; completion frees capacity, completed tasks bypass active WIP and reopening checks capacity.
+3. Open task comments, add/edit/delete a fixture discussion, and explore dashboard assignment notifications (mark read, mark all read, delete).
+4. Sign out and choose manager, member or viewer; private **Release readiness** is limited to visible permitted roles. Direct inaccessible demo routes give safe feedback. Owner-only membership controls and owner/manager board controls are represented separately.
+5. Register a new fictional .test sample account to see an empty workspace, then create a workspace. The sample password is fixed; real credentials are not accepted or stored.
+6. Switch **Appearance** between Light, Dark and System. Open **Design system** to inspect live swatches. **Reset demo** restores all starting records and signs out.
+
+This preview illustrates actual route and role boundaries, but its JavaScript is not a security implementation. It does not emulate real CSRF/session cookies, backend persistence, asynchronous request failures, database concurrency, cross-tab collaboration, account recovery, or full production validation. The actual application's browser and MySQL verification remain separate.
 
 ## Rendered prototype
 
-These are screenshots of this checked-in interactive prototype, not claims about a deployed instance or live account. All workflow records and other collaborators are fictional; Farhad Valizadegan is the portfolio author’s sample owner label, without contact information.
+These are screenshots of the interactive static fixture, not a deployed application or live account.
 
-| Desktop board (Light) | Desktop board (Dark) |
+| Sign in (sample roles) | Dashboard |
 | --- | --- |
-| [![Overview board in light mode](screenshots/board-light.jpg)](screenshots/board-light.jpg) | [![Overview board in dark mode](screenshots/board-dark.jpg)](screenshots/board-dark.jpg) |
-| [Workspace analytics and project navigation](screenshots/workspace.jpg) | [Mobile board with horizontal lane scrolling](screenshots/board-mobile.jpg) |
+| [![Fixture sign-in](screenshots/login.jpg)](screenshots/login.jpg) | [![Dashboard and sample owner](screenshots/dashboard.jpg)](screenshots/dashboard.jpg) |
+| [Board, light](screenshots/board-light.jpg) | [Board, dark](screenshots/board-dark.jpg) |
+| [Workspace analytics and membership](screenshots/workspace.jpg) | [Mobile board](screenshots/board-mobile.jpg) |
 
 [Open full design-system screenshot](screenshots/design-system.jpg).
 
@@ -56,12 +67,12 @@ The current app uses a skeuomorphic workbench: neutral desk texture behind raise
 | Lifecycle stage | Evidence / handoff |
 | --- | --- |
 | [Planning](../SDLC/01-planning/README.md) | Visual portfolio walkthrough only; no scope expansion of the application. |
-| [Requirements](../SDLC/02-requirements/functional-requirements.md) | FR-02, FR-04–FR-08, FR-12–FR-14: hierarchy, WIP/task movement, local analytics example, resource discovery and appearance. |
+| [Requirements](../SDLC/02-requirements/functional-requirements.md) | FR-01–FR-14: public entry, registration and sample sessions, hierarchy, role/visibility boundaries, WIP/task movement, comments, notifications, scoped local summaries, resource discovery and appearance. |
 | [Analysis](../SDLC/03-analysis/business-rules-catalog.md) | Active-only WIP rule; distinguish illustrative UI from authoritative membership/resource policy. |
 | [Design](../SDLC/04-design/ui-and-accessibility-design.md) | Product tokens, existing navigation, priority labels, keyboard/recovery and responsive patterns. |
 | [Implementation](../SDLC/05-implementation/README.md) | Standalone HTML, CSS and JavaScript. No changes to the Laravel API, MySQL schema, React application routes or permissions. |
 | [Testing](../SDLC/06-testing/README.md) | Browser smoke scenarios in [verify.py](verify.py); test implementation and observed result recorded separately. |
-| [Deployment](../SDLC/07-deployment/README.md) | Repository files only; local opening, not production deployment. |
+| [Deployment](../SDLC/07-deployment/README.md) | Static GitHub Pages and local opening; no production API or runtime deployment. |
 | [Maintenance](../SDLC/08-maintenance/README.md) | Update the fixture, linked images and selected tokens when source journeys/design change; rerun verification before replacing screenshots. |
 
 STLC flow: analyze selected acceptance criteria, plan fixture scenarios, execute isolated browser checks, record defects/rechecks, and retain the evidence/limitations here. The current [automated test inventory](../SDLC/06-testing/automated-test-inventory.md) and [manual acceptance checklist](../SDLC/06-testing/manual-acceptance-checklist.md) remain authoritative for broader application tests. A passing prototype check never certifies live permissions, real MySQL behavior, backend persistence or complete accessibility.
@@ -85,3 +96,9 @@ Set `CHROMIUM_PATH` if using a compatible preinstalled Chromium executable. Brow
 - Existing frontend at the baseline `274fccf`: `npm ci`, `npm run lint`, `npm test` (10/10 session regressions), `npm run build` passed. No application source was altered. Backend tests were not run in this isolated environment because PHP and Composer were unavailable.
 
 - Static visual lint identified the bright enamel gradient as a white-label contrast risk; the preview uses a darker mix. Inter and the workbench texture are retained intentionally because they are part of the existing design. This is not a comprehensive WCAG audit.
+
+### Expanded fixture verification (1 January 2027)
+
+- Chromium 158.0.8127.0 (Playwright): all smoke assertions passed, including sign-in, registration, guest redirect/reload, owner/manager/member/viewer roles, workspace/project/board/column/task CRUD, owner-only membership updates, WIP rejection and completed-task handling, pointer and select movement/order, comments, notifications, private-board access, search and reset. Zero page errors, failed or unexpected external requests.
+- Screenshots are generated from the same fixture after the passing checks; CHROMIUM_PATH may point to a compatible Chromium binary.
+- The procedure tests 320 and 390 px overflow and Light/Dark/System behavior. It is not a production or accessibility certification.

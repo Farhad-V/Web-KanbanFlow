@@ -6,6 +6,17 @@ Requirements translate a user need and agreed planning scope into observable beh
 
 This guide defines a working process and reusable record. It does not establish that every requirement is agreed, implemented, tested, or deployed. Iterate when analysis or new evidence reveals ambiguity.
 
+## Numbered phase deliverables
+
+- [01 (BRS) Business Requirements Specification](01-(BRS)-Business-Requirements-Specification.md)
+- [02 (StRS) Stakeholder Requirements Specification](02-(StRS)-Stakeholder-Requirements-Specification.md)
+- [03 (SyRS) System Requirements Specification](03-(SyRS)-System-Requirements-Specification.md)
+- [04 (SRS) Software Requirements Specification](04-(SRS)-Software-Requirements-Specification.md)
+- [05 (RTM) Requirements Traceability Matrix](05-(RTM)-Requirements-Traceability-Matrix.md)
+- [06 (PB) Product Backlog](06-(PB)-Product-Backlog.md)
+
+The established guides, diagrams, deliverable records and historical evidence below remain authoritative at their existing paths.
+
 ## Core deliverables
 
 - [Software Requirements Specification (SRS)](Deliverables/01-Specification/SRS.md)

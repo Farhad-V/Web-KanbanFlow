@@ -2,6 +2,15 @@
 
 > **Policy amendment (2026-10-10):** Membership mutations are now owner-only; DEC-003/PB-001's bypass is fixed. Current guidance below reflects this rule; historical records retain their original scope. See [QA corrections](../06-testing/qa-corrections-2026-10-10.md) for the selected rule and regression evidence.
 
+## Numbered phase deliverables
+
+- [01 (MR) Monitoring and Reliability](01-(MR)-Monitoring-and-Reliability.md)
+- [02 (CP) Corrective and Preventive](02-(CP)-Corrective-and-Preventive.md)
+- [03 (SI) Support and Incidents](03-(SI)-Support-and-Incidents.md)
+- [04 (AI) Adaptive and Improvements](04-(AI)-Adaptive-and-Improvements.md)
+
+The established guides, diagrams, deliverable records and historical evidence below remain authoritative at their existing paths.
+
 ## Core deliverables
 
 - [Maintenance plan](Deliverables/01-Operations/MAINTENANCE-PLAN.md)

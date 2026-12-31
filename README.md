@@ -1,12 +1,12 @@
 # KanbanFlow
 
-[![Interactive KanbanFlow board preview](docs/visual-preview/screenshots/board-light.jpg)](docs/visual-preview/README.md)
+[![Interactive KanbanFlow sign-in preview](docs/visual-preview/screenshots/login.jpg)](https://farhad-v.github.io/Web-KanbanFlow/)
 
 ![Technology skills: PHP, Laravel, Sanctum, MySQL, REST API, PHPUnit, React, TypeScript, Tailwind CSS, TanStack Query, dnd-kit, GitHub Actions](docs/visual-preview/technology-skills.svg)
 
 *Browser-only prototype using illustrative data, not a deployed application.*
 
-[Interactive prototype](docs/visual-preview/README.md) · [Design system](docs/visual-preview/screenshots/design-system.jpg) · [Workspace overview](docs/visual-preview/screenshots/workspace.jpg) · [Dark mode](docs/visual-preview/screenshots/board-dark.jpg) · [Mobile](docs/visual-preview/screenshots/board-mobile.jpg)
+[Live interactive prototype](https://farhad-v.github.io/Web-KanbanFlow/) · [Prototype guide](docs/visual-preview/README.md) · [Design system](docs/visual-preview/screenshots/design-system.jpg) · [Workspace overview](docs/visual-preview/screenshots/workspace.jpg) · [Dark mode](docs/visual-preview/screenshots/board-dark.jpg) · [Mobile](docs/visual-preview/screenshots/board-mobile.jpg)
 
 KanbanFlow is a full-stack collaboration application for managing projects and tracking work through configurable Kanban boards.
 
@@ -55,11 +55,11 @@ KanbanFlow is a full-stack collaboration application for managing projects and t
 
 ## Verification
 
-[GitHub Actions, 30 December 2026](https://github.com/Farhad-V/Web-KanbanFlow/actions/runs/52856771751): **164 backend tests, 473 assertions, 10 frontend session regression tests, lint and build passed.** Backend CI uses SQLite; MySQL contention and production deployment are not established by these checks.
+[Exact candidate evidence, 31 December 2026](docs/Releases/candidates/469791aa9689.md): **164 SQLite backend tests, 473 assertions; 13 frontend session tests; lint and TypeScript/Vite build; protected browser journeys; six isolated MySQL contention schedules; 19 restored tables; documentation checks.** These observations apply to the recorded candidate and isolated environments, not production capacity or a deployed service. See the [interactive prototype verification](docs/visual-preview/README.md#verification-command) separately.
 
 ## Run the local demo
 
-[Setup and troubleshooting](docs/local-setup.md) for the actual Laravel/React application. For an offline walkthrough, open `docs/visual-preview/index.html` in a browser after cloning the repository.
+[Setup and troubleshooting](docs/local-setup.md) for the actual Laravel/React application. For a synthetic walkthrough, [open the static preview](https://farhad-v.github.io/Web-KanbanFlow/) or open `docs/visual-preview/index.html` locally after cloning. Choose a sample account; no real authentication, backend or database is used.
 
 ## Engineering documentation
 

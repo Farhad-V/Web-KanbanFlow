@@ -2,6 +2,15 @@
 
 > **Policy amendment (2026-10-10):** Membership mutations are now owner-only; DEC-003/PB-001's bypass is fixed. Current guidance below reflects this rule; historical records retain their original scope. See [QA corrections](../06-testing/qa-corrections-2026-10-10.md) for the selected rule and regression evidence.
 
+## Numbered phase deliverables
+
+- [01 (PP) Production Preparation](01-(PP)-Production-Preparation.md)
+- [02 (RP) Release Planning](02-(RP)-Release-Planning.md)
+- [03 (PR) Production Release](03-(PR)-Production-Release.md)
+- [04 (GLH) Go Live and Handover](04-(GLH)-Go-Live-and-Handover.md)
+
+The established guides, diagrams, deliverable records and historical evidence below remain authoritative at their existing paths.
+
 ## Core deliverables
 
 - [Release readiness assessment](Deliverables/01-Release/RELEASE-READINESS.md)

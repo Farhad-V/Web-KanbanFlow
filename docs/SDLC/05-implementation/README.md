@@ -2,6 +2,15 @@
 
 > **Policy amendment (2026-10-10):** Membership mutations are now owner-only; DEC-003/PB-001's bypass is fixed. Current guidance below reflects this rule; historical records retain their original scope. See [QA corrections](../06-testing/qa-corrections-2026-10-10.md) for the selected rule and regression evidence.
 
+## Numbered phase deliverables
+
+- [01 (BFD) Backend Foundation and Data](01-(BFD)-Backend-Foundation-and-Data.md)
+- [02 (BE) Backend Features](02-(BE)-Backend-Features.md)
+- [03 (UIF) UI Foundation](03-(UIF)-UI-Foundation.md)
+- [04 (FE) Frontend Features](04-(FE)-Frontend-Features.md)
+
+The established guides, diagrams, deliverable records and historical evidence below remain authoritative at their existing paths.
+
 ## Core deliverables
 
 - [Implementation summary](Deliverables/01-Implementation/IMPLEMENTATION-SUMMARY.md)
