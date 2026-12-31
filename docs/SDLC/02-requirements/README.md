@@ -6,6 +6,14 @@ Requirements translate a user need and agreed planning scope into observable beh
 
 This guide defines a working process and reusable record. It does not establish that every requirement is agreed, implemented, tested, or deployed. Iterate when analysis or new evidence reveals ambiguity.
 
+## Core deliverables
+
+- [Software Requirements Specification (SRS)](Deliverables/01-Specification/SRS.md)
+- [Requirements traceability matrix (RTM)](Deliverables/02-Traceability/RTM.md)
+- [Acceptance criteria](Deliverables/03-Acceptance/ACCEPTANCE-CRITERIA.md)
+
+[All SDLC deliverables](../DELIVERABLES.md)
+
 ## Guides in this folder
 
 - [KanbanFlow Requirements Specification Guide](requirements.md)

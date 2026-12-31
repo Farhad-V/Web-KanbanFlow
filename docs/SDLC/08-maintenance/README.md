@@ -2,6 +2,13 @@
 
 > **Policy amendment (2026-10-10):** Membership mutations are now owner-only; DEC-003/PB-001's bypass is fixed. Current guidance below reflects this rule; historical records retain their original scope. See [QA corrections](../06-testing/qa-corrections-2026-10-10.md) for the selected rule and regression evidence.
 
+## Core deliverables
+
+- [Maintenance plan](Deliverables/01-Operations/MAINTENANCE-PLAN.md)
+- [Known limitations and follow-up](Deliverables/02-Risks/KNOWN-LIMITATIONS.md)
+
+[All SDLC deliverables](../DELIVERABLES.md)
+
 ## Purpose and status
 
 Maintenance converts observed defects, user feedback, operational signals, and dependency changes into scoped, verified improvements. This catalog defines working procedures; it does not establish an active monitoring service, on-call rota, incident response agreement, or completed production operation.

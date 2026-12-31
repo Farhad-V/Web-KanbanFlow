@@ -2,6 +2,13 @@
 
 > **Policy amendment (2026-10-10):** Membership mutations are now owner-only; DEC-003/PB-001's bypass is fixed. Current guidance below reflects this rule; historical records retain their original scope. See [QA corrections](qa-corrections-2026-10-10.md) for the selected rule and regression evidence.
 
+## Core deliverables
+
+- [STLC test plan](Deliverables/01-Planning/STLC-TEST-PLAN.md)
+- [Test report](Deliverables/02-Results/TEST-REPORT.md)
+
+[All SDLC deliverables](../DELIVERABLES.md)
+
 ## Purpose and evidence rules
 
 Testing assesses a named candidate against explicit acceptance criteria. Keep source inspection, static checks, automated execution, browser observations, and operational verification separate. A checklist or test file is not evidence of a passing run.

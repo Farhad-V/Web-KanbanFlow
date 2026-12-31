@@ -45,7 +45,7 @@ KanbanFlow is a full-stack collaboration application for managing projects and t
 
 ## Engineering documentation
 
-- [SDLC and requirements](docs/SDLC/README.md) · [STLC and test evidence](docs/SDLC/06-testing/README.md)
+- [SDLC deliverables](docs/SDLC/DELIVERABLES.md) · [SDLC and requirements](docs/SDLC/README.md) · [STLC and test evidence](docs/SDLC/06-testing/README.md)
 - [Design system and prototype verification](docs/visual-preview/README.md) · [Implementation status and limitations](docs/SDLC/05-implementation/implementation-status.md)
 - [Documentation index](docs/README.md) · [Release history](docs/Releases/README.md) · [Changelog](CHANGELOG.md)
 

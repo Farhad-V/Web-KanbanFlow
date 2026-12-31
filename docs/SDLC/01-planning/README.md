@@ -6,6 +6,13 @@ Planning turns a product need into bounded work with explicit outcomes, scope, d
 
 This folder contains working guidance, not proof that planning has been completed for every feature or that production delivery has occurred. Planning can be revisited as requirements, implementation evidence, or priorities change.
 
+## Core deliverables
+
+- [Project plan](Deliverables/01-Scope/PROJECT-PLAN.md)
+- [Risk register](Deliverables/02-Risks/RISK-REGISTER.md)
+
+[All SDLC deliverables](../DELIVERABLES.md)
+
 ## Guides in this folder
 
 | Document | Use it for |
