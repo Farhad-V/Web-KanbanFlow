@@ -177,7 +177,7 @@ test('real MySQL-backed protected journey, roles, WIP rollback, keyboard and the
       const alpha = await addTask(owner, 'QA Backlog', 'QA Alpha', {assignee: memberId});
       alphaId = alpha.data.id;
       await expect(taskCard(owner, 'QA Alpha').getByText('QA member', {exact: true})).toBeVisible();
-      await addTask(owner, 'QA Backlog', 'QA Beta');
+      const beta = await addTask(owner, 'QA Backlog', 'QA Beta');
       await addTask(owner, 'QA Ready', 'QA Blocker');
       await addTask(owner, 'QA Ready', 'QA overflow', {status: 422});
       await expect(columnCard(owner, 'QA Ready').getByRole('alert').filter({hasText: 'WIP limit'})).toBeVisible();
@@ -190,7 +190,12 @@ test('real MySQL-backed protected journey, roles, WIP rollback, keyboard and the
       await handle.focus();
       await expect(handle).toBeFocused();
       await owner.keyboard.press('Space');
+      // Dnd-kit's keyboard sensor attaches asynchronously after activation.
+      // Wait until its real drag state and a browser frame are ready.
+      await expect(handle).toHaveAttribute('aria-pressed', 'true');
+      await owner.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       await owner.keyboard.press('ArrowDown');
+      await expect(owner.getByRole('status').filter({hasText: 'droppable area task-' + beta.data.id})).toHaveCount(1);
       const response = mutation(owner, '/move', 'PATCH');
       await owner.keyboard.press('Space');
       expect((await response).status()).toBe(200);
