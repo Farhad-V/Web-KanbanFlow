@@ -2,6 +2,13 @@
 
 > **Policy amendment (2026-10-10):** Membership mutations are now owner-only; DEC-003/PB-001's bypass is fixed. Current guidance below reflects this rule; historical records retain their original scope. See [QA corrections](../06-testing/qa-corrections-2026-10-10.md) for the selected rule and regression evidence.
 
+## Core deliverables
+
+- [Release readiness assessment](Deliverables/01-Release/RELEASE-READINESS.md)
+- [Deployment and recovery runbook](Deliverables/02-Operations/DEPLOYMENT-RUNBOOK.md)
+
+[All SDLC deliverables](../DELIVERABLES.md)
+
 ## Purpose and status
 
 This phase prepares a named application candidate for an identified runtime environment and records the outcome of an authorized rollout. These documents are operational guidance, not evidence that production hosting, backups, restoration, or deployment have occurred. GitHub source publication and CI checks are separate from deployment.

@@ -4,6 +4,8 @@
 
 This section organizes software lifecycle guidance into the eight requested phases. It describes a working process, not evidence that every phase has been completed or that production deployment has occurred. Phases may iterate as requirements and evidence change.
 
+**[Review the 18 core phase deliverables](DELIVERABLES.md)** for the concise engineering outputs and original evidence links.
+
 ## Phases
 
 - [Planning](01-planning/README.md)

@@ -6,6 +6,13 @@ Analysis connects agreed requirements to an evidence-based understanding of affe
 
 This folder provides investigation guides and conceptual models. It does not establish a newly reproduced defect, complete security audit, exact physical database schema, or fresh application test result.
 
+## Core deliverables
+
+- [System analysis](Deliverables/01-Models/SYSTEM-ANALYSIS.md)
+- [Data and workflow analysis](Deliverables/02-Workflows/DATA-FLOWS.md)
+
+[All SDLC deliverables](../DELIVERABLES.md)
+
 ## Guides in this folder
 
 | Guide | Use it for |

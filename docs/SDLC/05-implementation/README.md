@@ -2,6 +2,13 @@
 
 > **Policy amendment (2026-10-10):** Membership mutations are now owner-only; DEC-003/PB-001's bypass is fixed. Current guidance below reflects this rule; historical records retain their original scope. See [QA corrections](../06-testing/qa-corrections-2026-10-10.md) for the selected rule and regression evidence.
 
+## Core deliverables
+
+- [Implementation summary](Deliverables/01-Implementation/IMPLEMENTATION-SUMMARY.md)
+- [Build and verification handoff](Deliverables/02-Verification/BUILD-AND-VERIFICATION.md)
+
+[All SDLC deliverables](../DELIVERABLES.md)
+
 ## Purpose
 
 This phase turns agreed requirements and design decisions into reviewable application changes. Implementation is complete for a particular change only when its acceptance cases and proportionate checks have evidence. The existence of this documentation does not certify every feature or production deployment.
