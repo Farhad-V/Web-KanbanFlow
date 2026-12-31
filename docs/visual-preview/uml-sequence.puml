@@ -1,0 +1,111 @@
+@startuml
+skinparam backgroundColor #0B1728
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #E8F0FB
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam ArrowColor #A6BED9
+skinparam ArrowFontColor #D3E5FA
+skinparam ArrowThickness 1.8
+skinparam titleFontColor #F4F7FF
+skinparam titleFontSize 25
+skinparam noteBackgroundColor #24354A
+skinparam noteBorderColor #F3BD70
+skinparam noteFontColor #F4E7CE
+skinparam packageBackgroundColor #112239
+skinparam packageBorderColor #5E7BA0
+skinparam packageFontColor #F4F7FF
+skinparam componentStyle uml2
+skinparam componentBackgroundColor #18334B
+skinparam componentBorderColor #75D5E9
+skinparam componentFontColor #F0F6FF
+skinparam interfaceBackgroundColor #22425A
+skinparam interfaceBorderColor #6FE4A9
+skinparam interfaceFontColor #E6F7EF
+skinparam nodeBackgroundColor #132A40
+skinparam nodeBorderColor #6FA5F4
+skinparam nodeFontColor #F1F6FF
+skinparam artifactBackgroundColor #21354E
+skinparam artifactBorderColor #C7A8F5
+skinparam artifactFontColor #F1E9FD
+skinparam databaseBackgroundColor #163F3A
+skinparam databaseBorderColor #6FE4A9
+skinparam databaseFontColor #E7FFF2
+skinparam stereotypeFontColor #A9C6EB
+skinparam stereotypeFontSize 13
+
+title KanbanFlow | UML Sequence — Move task
+skinparam roundcorner 8
+skinparam sequenceGroupBodyFontColor #F7DFA7
+skinparam sequenceGroupFontColor #E6D8FF
+skinparam sequenceGroupHeaderFontColor #E6D8FF
+skinparam sequence {
+    ParticipantBackgroundColor #193750
+    ParticipantBorderColor #75D5E9
+    ParticipantFontColor #EEF6FF
+    ActorBackgroundColor #18344D
+    ActorBorderColor #75D5E9
+    ActorFontColor #EEF6FF
+    LifeLineBorderColor #728BA9
+    LifeLineBackgroundColor #20344C
+    GroupBackgroundColor #122237
+    GroupBorderColor #B396F2
+    GroupHeaderFontColor #E6D8FF
+    GroupFontColor #E6D8FF
+    DividerBackgroundColor #223750
+    DividerBorderColor #3F6189
+    DividerFontColor #E9F1FA
+}
+hide footbox
+actor Member as User #193A50
+participant "ColumnList\nReact" as UI #1C4154
+participant "TanStack\nQuery" as Cache #233F60
+participant "API routes\nSanctum" as Router #332B58
+participant "TaskController" as C #403165
+database "MySQL" as DB #214940
+User -> UI : Drag task / keyboard move
+UI -> Cache : Cancel task queries, snapshot current lists
+UI -> Cache : Optimistic reorder if lists are cached
+UI -> Router : PATCH …/tasks/{task}/move\ncolumn_id, position, credentials + XSRF
+Router -> Router : Authenticate via Sanctum
+alt Not authenticated
+    Router --> UI : 401
+else Authenticated
+    Router -> C : move(request, nested resources)
+    C -> C : Check ancestry; authorize board update\nValidate payload and same-board destination
+    alt Precondition rejected
+        C --> UI : 403 / 404 / 422
+    else Valid
+        group DB transaction (simplified)
+            C -> DB : Lock columns in ID order, then task
+            DB --> C : Locked records
+            alt Source column changed
+                C -> DB : Roll back
+                C --> UI #F29AA9 : 409 stale move
+            else Current source
+                opt Cross-column, active task, finite WIP limit
+                    C -> DB : Lock/count destination active tasks
+                    DB --> C : Active count
+                end
+                alt Destination WIP limit reached
+                    C -> DB : Roll back
+                    C --> UI #F29AA9 : 422 WIP limit
+                else Allowed move or same-column reorder
+                    C -> DB : Lock ordered task IDs; persist positions
+                    C -> DB : Record moved activity
+                    C -> DB : Commit transaction
+                    note right of C: After commit, refresh task and load relations
+                    C --> UI : 200 JSON task
+                end
+            end
+        end
+    end
+end
+alt Failure
+    UI -> Cache : Restore snapshots
+    UI --> User : Show error feedback
+else Success
+    UI -> UI : Clear error message
+end
+UI -> Cache : Invalidate tasks, analytics and activity
+@enduml

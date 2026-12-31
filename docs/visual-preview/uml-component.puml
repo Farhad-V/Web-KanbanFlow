@@ -1,0 +1,79 @@
+@startuml
+skinparam backgroundColor #0B1728
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontColor #E8F0FB
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam ArrowColor #A6BED9
+skinparam ArrowFontColor #D3E5FA
+skinparam ArrowThickness 1.8
+skinparam titleFontColor #F4F7FF
+skinparam titleFontSize 25
+skinparam noteBackgroundColor #24354A
+skinparam noteBorderColor #F3BD70
+skinparam noteFontColor #F4E7CE
+skinparam packageBackgroundColor #112239
+skinparam packageBorderColor #5E7BA0
+skinparam packageFontColor #F4F7FF
+skinparam componentStyle uml2
+skinparam componentBackgroundColor #18334B
+skinparam componentBorderColor #75D5E9
+skinparam componentFontColor #F0F6FF
+skinparam interfaceBackgroundColor #22425A
+skinparam interfaceBorderColor #6FE4A9
+skinparam interfaceFontColor #E6F7EF
+skinparam nodeBackgroundColor #132A40
+skinparam nodeBorderColor #6FA5F4
+skinparam nodeFontColor #F1F6FF
+skinparam artifactBackgroundColor #21354E
+skinparam artifactBorderColor #C7A8F5
+skinparam artifactFontColor #F1E9FD
+skinparam databaseBackgroundColor #163F3A
+skinparam databaseBorderColor #6FE4A9
+skinparam databaseFontColor #E7FFF2
+skinparam stereotypeFontColor #A9C6EB
+skinparam stereotypeFontSize 13
+
+title KanbanFlow | UML Component
+top to bottom direction
+skinparam linetype polyline
+package "React frontend" as Frontend {
+    component "App / Router\nProviders" as App #183852
+    component "Route pages" as Pages #183852
+    component "Layout / theme\nUI / auth guards" as Shared #183852
+    component "Feature interactions" as Features #18485A
+    component "TanStack Query" as Query #203C57
+    component "API helpers / Axios" as Client #18485A
+    App ..> Pages
+    App ..> Shared
+    Pages ..> Features
+    Pages ..> Shared
+    Features ..> Query
+    Features ..> Client
+    App -[hidden]right- Shared
+    Query -[hidden]right- Client
+}
+interface "HTTP JSON API\nSession / XSRF" as API
+package "Laravel application" as Laravel {
+    component "Routes / Sanctum" as Routes #302754
+    component "API controllers\nRequest validation" as Controllers #392B60
+    component "Policies / visibility" as Policies #49365F
+    component "Eloquent models" as Models #2D3C54
+    component "ActivityLogger" as Logger #3E3351
+    component "Assignment\nnotification" as Notifier #3E3351
+    Routes ..> Controllers
+    Controllers ..> Policies
+    Controllers ..> Models
+    Controllers ..> Logger
+    Controllers ..> Notifier
+    Logger ..> Models
+}
+database "Application\nrecords" as DB
+Client ..> API
+API -- Routes
+Models ..> DB
+Notifier ..> DB
+caption Logical dependencies · Activity and assignment notifications are invoked where applicable · Not microservices
+skinparam captionFontColor #C9D7E8
+skinparam captionFontSize 15
+@enduml
