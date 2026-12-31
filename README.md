@@ -2,6 +2,8 @@
 
 [![Interactive KanbanFlow board preview](docs/visual-preview/screenshots/board-light.jpg)](docs/visual-preview/README.md)
 
+![Technology skills: PHP, Laravel, Sanctum, MySQL, REST API, PHPUnit, React, TypeScript, Tailwind CSS, TanStack Query, dnd-kit, GitHub Actions](docs/visual-preview/technology-skills.svg)
+
 *Browser-only prototype using illustrative data, not a deployed application.*
 
 [Interactive prototype](docs/visual-preview/README.md) · [Design system](docs/visual-preview/screenshots/design-system.jpg) · [Workspace overview](docs/visual-preview/screenshots/workspace.jpg) · [Dark mode](docs/visual-preview/screenshots/board-dark.jpg) · [Mobile](docs/visual-preview/screenshots/board-mobile.jpg)
@@ -19,10 +21,19 @@ KanbanFlow is a full-stack collaboration application for managing projects and t
 
 ## Architecture
 
-- **Backend:** PHP, Laravel 13, Sanctum session authentication, REST API, Eloquent and MySQL.
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, TanStack Query and dnd-kit.
+- **Backend:** PHP, Laravel 13, Sanctum, REST API, Eloquent, MySQL.
+- **Frontend:** React 19, TypeScript, React Router, Vite, Tailwind CSS, Axios, TanStack Query, dnd-kit, React Hook Form and Zod.
+- **Quality:** PHPUnit, SQLite, Node.js test runner, ESLint, GitHub Actions; Playwright/Chromium for prototype smoke checks.
 
 [System architecture](docs/SDLC/04-design/system-architecture-diagram.md) · [Database and ERD](docs/SDLC/04-design/data-model-and-erd.md) · [API contracts](docs/SDLC/04-design/route-and-request-contracts.md)
+
+## Key decisions
+
+- Laravel owns validation and authorization; React presents responsive task interactions.
+- MySQL relationships and server transactions support ordering and WIP rules.
+- Sanctum and owner-only membership protect resource boundaries; TanStack Query refreshes server state.
+
+[Technology inventory and rationale](docs/SDLC/04-design/technology-choices.md) distinguishes current engineering interpretation from recorded decisions.
 
 ## Verification
 
