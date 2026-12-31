@@ -312,12 +312,13 @@ test('real MySQL-backed protected journey, roles, WIP rollback, keyboard and the
       await expect(owner.locator('html')).toHaveAttribute('data-theme', 'dark');
       await owner.emulateMedia({colorScheme: 'light', reducedMotion: 'reduce'});
       await expect(owner.locator('html')).toHaveAttribute('data-theme', 'light');
-      const style = await owner.locator('.page-frame').evaluate(element => ({
-        animationName: getComputedStyle(element).animationName,
-        transitionProperty: getComputedStyle(element.querySelector('button')).transitionProperty,
-      }));
-      expect(style.animationName).toBe('none');
-      expect(style.transitionProperty).toBe('none');
+      // Theme control belongs to the shell and can resolve before the reloaded
+      // protected board. Measure only after the actual board controls mount.
+      const overview = owner.getByRole('button', {name: 'Overview', exact: true});
+      await expect(overview).toBeVisible();
+      await expect(taskCard(owner, 'QA Alpha')).toBeVisible();
+      expect(await owner.locator('.page-frame').evaluate(element => getComputedStyle(element).animationName)).toBe('none');
+      expect(await overview.evaluate(element => getComputedStyle(element).transitionProperty)).toBe('none');
       await noDocumentOverflow(owner);
       await testInfo.attach('desktop-overview', {body: await owner.screenshot(), contentType: 'image/png'});
       await owner.setViewportSize({width: 390, height: 844});
