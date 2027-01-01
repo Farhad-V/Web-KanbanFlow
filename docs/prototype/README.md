@@ -1,8 +1,14 @@
-# KanbanFlow visual preview
+# KanbanFlow Interactive Prototype / Demo
+
+**[Open the live Interactive Prototype / Demo](https://farhad-v.github.io/Web-KanbanFlow/)**
+
+[![Clickable populated KanbanFlow delivery-board preview](screenshots/board-light.jpg)](https://farhad-v.github.io/Web-KanbanFlow/)
+
+Click the preview or link to launch the main prototype. Select a fictional sample account and click **Sign in**.
 
 A source-grounded, self-contained interactive prototype of the KanbanFlow workflow. It follows the real application's Home → Sign in/Register → Dashboard → Workspace → Project → Board structure and the material/light/dark design system in [DESIGN.md](../../DESIGN.md). The preview is separate from application code. It uses fictional records with the portfolio author's name only as a **sample owner label**, and generated fictional portraits reused from the portfolio demonstration artwork. The portraits are not depictions of the named people.
 
-[**Open the static interactive prototype**](https://farhad-v.github.io/Web-KanbanFlow/) or open [index.html](index.html) after cloning. The local version works offline without dependencies, no build, no account, no backend or database. All changes—including sign-in and registration—use in-memory fixtures, reset on reload, and never reach a server. Never enter real credentials.
+For offline use, open [index.html](index.html) after cloning. The local version works offline without dependencies, no build, no account, no backend or database. All changes—including sign-in and registration—use in-memory fixtures, reset on reload, and never reach a server. Never enter real credentials.
 
 ## Guided walkthrough
 
@@ -28,13 +34,11 @@ This preview illustrates actual route and role boundaries, but its JavaScript is
 
 These are screenshots of the interactive static fixture, not a deployed application or live account.
 
-| Sign in (sample roles) | Dashboard |
-| --- | --- |
-| [![Fixture sign-in](screenshots/login.jpg)](screenshots/login.jpg) | [![Dashboard and sample owner](screenshots/dashboard.jpg)](screenshots/dashboard.jpg) |
-| [Board, light](screenshots/board-light.jpg) | [Board, dark](screenshots/board-dark.jpg) |
-| [Workspace analytics and membership](screenshots/workspace.jpg) | [Mobile board](screenshots/board-mobile.jpg) |
+[![Fixture sign-in with four sample roles](screenshots/login.jpg)](https://farhad-v.github.io/Web-KanbanFlow/)
 
-[Open full design-system screenshot](screenshots/design-system.jpg).
+*Select the preview to open the same main live prototype.*
+
+Individual screenshot files: [Dashboard](screenshots/dashboard.jpg) · [Board, light](screenshots/board-light.jpg) · [Board, dark](screenshots/board-dark.jpg) · [Workspace analytics and membership](screenshots/workspace.jpg) · [Mobile board](screenshots/board-mobile.jpg) · [Design system](screenshots/design-system.jpg).
 
 ## Design system
 
