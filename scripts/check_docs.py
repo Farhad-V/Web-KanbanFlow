@@ -177,8 +177,10 @@ def png_source(data):
 
 
 def svg_source(data):
-    """Decode the PlantUML SRC comment using its alphabet and raw DEFLATE."""
+    """Decode legacy SRC comments or newer plantuml-src processing instructions."""
     match = re.search(rb"<!--SRC=\[([0-9A-Za-z_-]+)\]-->", data)
+    if not match:
+        match = re.search(rb"<\?plantuml-src ([0-9A-Za-z_-]+)\?>", data)
     if not match:
         raise ValueError("SVG lacks PlantUML SRC metadata")
     encoded = match[1].decode("ascii").translate(PLANTUML_ALPHABET)
@@ -198,6 +200,8 @@ def preview_matches(source, preview, kind):
         # SVG metadata contains the single diagram body, without outer markers.
         source = re.sub(r"^@startuml[^\n]*\n|\n@enduml\s*$", "", source)
         rendered = svg_source(preview)
+        if not re.search(r"^!pragma layout smetana$", source, re.M):
+            rendered = re.sub(r"^!pragma layout smetana\n", "", rendered, count=1)
     return normalize(rendered) == normalize(source)
 
 

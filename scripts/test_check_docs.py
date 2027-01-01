@@ -98,6 +98,17 @@ class DiagramTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "lacks PlantUML"):
             preview_matches(self.source, b"<svg/>", ".svg")
 
+    def test_svg_processing_instruction_metadata_detects_changed_source(self):
+        compressor = zlib.compressobj(wbits=-15)
+        compressed = compressor.compress(b"!pragma layout smetana\nAlice -> Bob") + compressor.flush()
+        encoded = base64.b64encode(compressed).decode().rstrip("=").translate(str.maketrans(
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_"
+        ))
+        preview = f"<svg><?plantuml 1.2026.10?><?plantuml-src {encoded}?></svg>".encode()
+        self.assertTrue(preview_matches(self.source, preview, ".svg"))
+        self.assertFalse(preview_matches(self.source.replace("Bob", "Carol"), preview, ".svg"))
+
+
 
 class ReleaseTests(unittest.TestCase):
     def test_new_publication_detected_without_rewriting_history(self):

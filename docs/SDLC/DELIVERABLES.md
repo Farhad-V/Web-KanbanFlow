@@ -1,5 +1,9 @@
 # KanbanFlow SDLC deliverables
 
+The 34 numbered deliverables below are substantive, standalone engineering outputs aligned with current source, exact candidate-specific verification and explicitly proposed operational procedures. Historical source and supporting evidence are preserved separately. Relevant diagrams appear directly in their explanatory sections, not a separate gallery.
+
+[Expansion and contextual diagram verification](06-Testing/Reference/sdlc-expansion-verification.md) · [Diagram catalogue](../diagram-guide.md)
+
 ## Numbered engineering output map
 
 ### [Planning](01-Project-Planning/README.md)

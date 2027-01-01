@@ -33,19 +33,19 @@ KanbanFlow is a full-stack collaboration application for managing projects and t
 
 ### UML Deployment diagram
 
-[![UML Deployment: local browser, Vite, PHP and MySQL execution environments and artifacts](docs/SDLC/04-System-Design/Diagrams/uml-deployment.svg)](docs/SDLC/04-System-Design/Diagrams/uml-deployment.svg)
+[View UML Deployment: local browser, Vite, PHP and MySQL execution environments and artifacts](docs/SDLC/04-System-Design/Diagrams/uml-deployment.svg) · [Inline figure in numbered deliverable](docs/SDLC/04-System-Design/01-%28HLD%29-High-Level-Design.md)
 
 [PlantUML source](docs/SDLC/04-System-Design/Diagrams/uml-deployment.puml) · [Local topology and evidence](docs/SDLC/07-Deployment-Release/Reference/local-setup.md)
 
 ### UML Component diagram
 
-[![UML Component: React and Laravel components, dependencies and API interface](docs/SDLC/04-System-Design/Diagrams/uml-component.svg)](docs/SDLC/04-System-Design/Diagrams/uml-component.svg)
+[View UML Component: React and Laravel components, dependencies and API interface](docs/SDLC/04-System-Design/Diagrams/uml-component.svg) · [Inline figure in numbered deliverable](docs/SDLC/04-System-Design/01-%28HLD%29-High-Level-Design.md)
 
 [PlantUML source](docs/SDLC/04-System-Design/Diagrams/uml-component.puml) · [Component design](docs/SDLC/04-System-Design/Reference/component-diagram.md)
 
 ### UML Sequence diagram — move task
 
-[![UML Sequence: lifelines, authentication, move transaction, WIP and error recovery alternatives](docs/SDLC/04-System-Design/Diagrams/uml-sequence.svg)](docs/SDLC/04-System-Design/Diagrams/uml-sequence.svg)
+[View UML Sequence: lifelines, authentication, move transaction, WIP and error recovery alternatives](docs/SDLC/04-System-Design/Diagrams/uml-sequence.svg) · [Inline figure in numbered deliverable](docs/SDLC/04-System-Design/02-%28LLD%29-Low-Level-Design.md)
 
 [PlantUML source](docs/SDLC/04-System-Design/Diagrams/uml-sequence.puml) · [Task movement source](backend/app/Http/Controllers/Api/TaskController.php) · [Client recovery](frontend/src/features/columns/components/ColumnList.tsx)
 
