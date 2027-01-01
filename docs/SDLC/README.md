@@ -1,6 +1,6 @@
 # KanbanFlow SDLC
 
-> **Policy amendment (2026-10-10):** Membership mutations are now owner-only; DEC-003/PB-001's bypass is fixed. Current guidance below reflects this rule; historical records retain their original scope. See [QA corrections](06-testing/qa-corrections-2026-10-10.md) for the selected rule and regression evidence.
+> **Policy amendment (2026-10-10):** Membership mutations are now owner-only; DEC-003/PB-001's bypass is fixed. Current guidance below reflects this rule; historical records retain their original scope. See [QA corrections](06-Testing/Reference/qa-corrections-2026-10-10.md) for the selected rule and regression evidence.
 
 This section organizes software lifecycle guidance into the eight requested phases. It describes a working process, not evidence that every phase has been completed or that production deployment has occurred. Phases may iterate as requirements and evidence change.
 
@@ -8,22 +8,22 @@ This section organizes software lifecycle guidance into the eight requested phas
 
 ## Phases
 
-- [Planning](01-planning/README.md)
-- [Requirements](02-requirements/README.md)
-- [Analysis](03-analysis/README.md)
-- [Design](04-design/README.md)
-- [Implementation](05-implementation/README.md)
-- [Testing](06-testing/README.md)
-- [Deployment](07-deployment/README.md)
-- [Maintenance](08-maintenance/README.md)
+- [Planning](01-Project-Planning/README.md)
+- [Requirements](02-Requirements-Engineering/README.md)
+- [Analysis](03-System-Analysis/README.md)
+- [Design](04-System-Design/README.md)
+- [Implementation](05-Implementation/README.md)
+- [Testing](06-Testing/README.md)
+- [Deployment](07-Deployment-Release/README.md)
+- [Maintenance](08-Maintenance-Evolution/README.md)
 
 ## How to use the lifecycle
 
-The [visual prototype](../visual-preview/README.md#scope-sdlc-and-stlc-trace) includes a scoped eight-phase SDLC and STLC trace with a distinct browser verification boundary.
+The [visual prototype](../prototype/README.md#scope-sdlc-and-stlc-trace) includes a scoped eight-phase SDLC and STLC trace with a distinct browser verification boundary.
 
 Start from the problem and actual source state, then read the affected phase guides rather than assuming every change needs a full new project plan. A focused defect may return through analysis, implementation, and testing; a runtime change also needs deployment/recovery assessment. Feedback and failed checks can return work to an earlier phase.
 
-Use [project definition](../Project-Definition/README.md) for context and scope, [project management](../Project-Management/README.md) for backlog/decisions, and [sprints](../Sprints/README.md) for iteration records. These organize work; they do not establish completed execution by their existence.
+Use [project definition](01-Project-Planning/Reference/Project-Definition/README.md) for context and scope, [project management](01-Project-Planning/Reference/Project-Management/README.md) for backlog/decisions, and [sprints](05-Implementation/Reference/Sprints/README.md) for iteration records. These organize work; they do not establish completed execution by their existence.
 
 ## Phase responsibilities and outputs
 
@@ -55,7 +55,7 @@ A document, test file, configured CI job, or package version is not a fresh pass
 
 Connect user need or backlog item to acceptance criteria, domain/policy decision, design contract, changed source, verification observation, defect/correction, and actual delivery identity. Record missing links and unresolved expectations instead of inventing approvals, testers, dates, or measurements.
 
-Use [traceability](../Project-Management/traceability.md), [documentation traceability](../Project-Management/documentation-traceability.md), and [decision register](../Project-Management/decision-register.md). Membership additions, removals, and role changes are owner-only under DEC-003/PB-001; the 2026-10-10 correction closes the manager remove/re-add bypass.
+Use [traceability](01-Project-Planning/Reference/Project-Management/traceability.md), [documentation traceability](01-Project-Planning/Reference/Project-Management/documentation-traceability.md), and [decision register](01-Project-Planning/Reference/Project-Management/decision-register.md). Membership additions, removals, and role changes are owner-only under DEC-003/PB-001; the 2026-10-10 correction closes the manager remove/re-add bypass.
 
 ## Applying the lifecycle to common work
 
@@ -68,7 +68,7 @@ Use [traceability](../Project-Management/traceability.md), [documentation tracea
 | Documentation | Source accuracy, links, embedded/editable diagrams, rendered previews, formatting, and scoped publication. |
 | Incident/recovery | Actual target/impact, authorized containment, diagnosis, compatible intervention, observed recovery, and maintenance follow-up. |
 
-Not every documentation change requires application tests or a new version tag. Select verification from the affected behavior using [verification layers](06-testing/verification-layers.md) and [test strategy](06-testing/test-strategy.md).
+Not every documentation change requires application tests or a new version tag. Select verification from the affected behavior using [verification layers](06-Testing/Reference/verification-layers.md) and [test strategy](06-Testing/Reference/test-strategy.md).
 
 ## Review gates and feedback
 
@@ -82,7 +82,7 @@ Entry and exit assessments are scope-specific, not a universal completion percen
 
 ## Records, responsibilities, and diagram maintenance
 
-Capture actual scope/policy, implementation, review, verification, and operational responsibilities without inventing a staffing roster. Use [testing records](06-testing/verification-record-template.md) and [release records](../Releases/verification-template.md) for candidate/target observations. Keep secrets and private data out of shared source and evidence.
+Capture actual scope/policy, implementation, review, verification, and operational responsibilities without inventing a staffing roster. Use [testing records](06-Testing/Reference/verification-record-template.md) and [release records](07-Deployment-Release/Release-History/verification-template.md) for candidate/target observations. Keep secrets and private data out of shared source and evidence.
 
 Update affected documents and PlantUML sources together, regenerate previews, validate local links/source identity, and inspect readability. Use [diagram guide](../diagram-guide.md). Preserve historical review/release records and label later amendments explicitly.
 
@@ -92,15 +92,15 @@ The lifecycle documents describe a source-backed process and proposed operationa
 
 ## Traceability and completion
 
-Connect user needs, decisions, implementation, checks, and release records. Record exact commits and environments for verification. Open policy questions and failed checks remain visible. Use [project management](../Project-Management/README.md) for planning and [release guidance](../Releases/README.md) for publication and upgrade preparation.
+Connect user needs, decisions, implementation, checks, and release records. Record exact commits and environments for verification. Open policy questions and failed checks remain visible. Use [project management](01-Project-Planning/Reference/Project-Management/README.md) for planning and [release guidance](07-Deployment-Release/Release-History/README.md) for publication and upgrade preparation.
 
 Each phase has a PlantUML source and a rendered PNG preview. Regenerate previews when source changes.
 
 ## PlantUML lifecycle
 
-![KanbanFlow SDLC](diagrams/lifecycle.png)
+![KanbanFlow SDLC](01-Project-Planning/Diagrams/Lifecycle/lifecycle.png)
 
-[Editable source](diagrams/lifecycle.puml)
+[Editable source](01-Project-Planning/Diagrams/Lifecycle/lifecycle.puml)
 
 ```plantuml
 @startuml
