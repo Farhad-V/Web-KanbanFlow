@@ -1,0 +1,92 @@
+@startuml
+skinparam backgroundColor #0B1422
+skinparam defaultFontName SansSerif
+skinparam defaultFontColor #E8F3FF
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #7DD3FC
+skinparam ArrowFontColor #DCEBFA
+skinparam lineColor #7DD3FC
+skinparam stereotypeFontColor #E8F3FF
+skinparam TitleFontColor #67E8F9
+skinparam CaptionFontColor #A5C3DF
+skinparam noteBackgroundColor #24384F
+skinparam noteBorderColor #FBBF24
+skinparam noteFontColor #F1F7FF
+skinparam packageBackgroundColor #122237
+skinparam packageBorderColor #60A5FA
+skinparam packageFontColor #93C5FD
+skinparam actorBorderColor #67E8F9
+skinparam actorFontColor #E7F5FF
+skinparam usecaseBackgroundColor #163C4A
+skinparam usecaseBorderColor #67E8F9
+skinparam usecaseFontColor #F3FAFF
+skinparam classBackgroundColor #18364F
+skinparam classBorderColor #60A5FA
+skinparam classFontColor #F1F7FF
+skinparam classAttributeFontColor #D9EAFE
+skinparam classStereotypeFontColor #93C5FD
+skinparam classFontStyle bold
+skinparam componentBackgroundColor #173E4A
+skinparam componentBorderColor #67E8F9
+skinparam componentFontColor #F2F9FF
+skinparam rectangleBackgroundColor #1A344D
+skinparam rectangleBorderColor #60A5FA
+skinparam rectangleFontColor #EAF6FF
+skinparam databaseBackgroundColor #40304D
+skinparam databaseBorderColor #C084FC
+skinparam databaseFontColor #F6EAFE
+skinparam nodeBackgroundColor #18364F
+skinparam nodeBorderColor #60A5FA
+skinparam nodeFontColor #EAF6FF
+skinparam artifactBackgroundColor #174A43
+skinparam artifactBorderColor #5EEAD4
+skinparam artifactFontColor #F0FDFA
+skinparam activityBackgroundColor #163C4A
+skinparam activityBorderColor #67E8F9
+skinparam activityFontColor #F0FAFF
+skinparam activityDiamondBackgroundColor #4B3651
+skinparam activityDiamondBorderColor #C084FC
+skinparam activityDiamondFontColor #FAF0FF
+skinparam activityStartColor #5EEAD4
+skinparam activityEndColor #5EEAD4
+skinparam stateBackgroundColor #1B3C52
+skinparam stateBorderColor #7DD3FC
+skinparam stateFontColor #EAF6FF
+skinparam stateStartColor #5EEAD4
+skinparam stateEndColor #5EEAD4
+skinparam sequenceParticipantBorderColor #7DD3FC
+skinparam sequenceParticipantBackgroundColor #163C4A
+skinparam sequenceParticipantFontColor #F3FAFF
+skinparam sequenceLifeLineBorderColor #5D85AA
+skinparam sequenceArrowColor #7DD3FC
+skinparam sequenceArrowFontColor #E8F3FF
+skinparam sequenceGroupBorderColor #A78BFA
+skinparam sequenceGroupHeaderFontColor #E9D5FF
+skinparam sequenceGroupBackgroundColor #20324B
+skinparam sequenceDividerBackgroundColor #24384F
+skinparam sequenceDividerFontColor #E8F3FF
+skinparam responseMessageBelowArrow true
+title KanbanFlow • proposed system evolution and validation boundaries
+top to bottom direction
+rectangle "Current source baseline\nWorkspace hierarchy, scoped actions,\nWIP and transactional move" as Current #174A43
+package "Proposed production decision work (unapproved)" #40345C {
+ rectangle "Responsibility and access\nReview membership, private scope,\nconfiguration and credential controls" as Security #40345C
+ rectangle "Measured contention and performance\nVerify realistic load and recovery,\nnot just isolated CI" as Perf #40345C
+ rectangle "Operations and data lifecycle\nEstablish target, backups, restore,\nretention and monitoring" as Ops #51402C
+}
+package "Conditional acceptance" #17364D {
+ rectangle "Verified release candidate\nExplicit scope and negative tests" as Candidate #1D4060
+ rectangle "Approved production readiness\nRelease owner and actual environment" as Result #174A43
+}
+rectangle "Unconfirmed expansion\nRealtime sync, file/PDF features,\nexternal notifications" as Future #563044
+Current --> Security
+Current --> Perf
+Current --> Ops
+Security --> Candidate : scoped acceptance
+Perf --> Candidate : measured results
+Ops --> Candidate : restore / operations evidence
+Candidate --> Result : approved readiness
+Current ..> Future : separate requirements decision
+caption Proposed evolution, not a deployed architecture or commitment to extra product features.
+@enduml

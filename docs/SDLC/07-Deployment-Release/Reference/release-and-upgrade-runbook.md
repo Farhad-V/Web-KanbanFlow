@@ -119,32 +119,110 @@ Link [release verification](../Release-History/verification-template.md) for det
 
 ## PlantUML diagram
 
-![KanbanFlow release and upgrade runbook](../diagrams/release-and-upgrade-runbook.png)
+[View KanbanFlow release and upgrade runbook](../diagrams/release-and-upgrade-runbook.png) · [Inline figure in numbered deliverable](../02-%28RP%29-Release-Planning.md)
 
 [Editable PlantUML source](../diagrams/release-and-upgrade-runbook.puml)
 
 ```plantuml
 @startuml
+skinparam backgroundColor #0B1422
+skinparam defaultFontName SansSerif
+skinparam defaultFontColor #E8F3FF
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #7DD3FC
+skinparam ArrowFontColor #DCEBFA
+skinparam lineColor #7DD3FC
+skinparam stereotypeFontColor #E8F3FF
+skinparam TitleFontColor #67E8F9
+skinparam CaptionFontColor #A5C3DF
+skinparam noteBackgroundColor #24384F
+skinparam noteBorderColor #FBBF24
+skinparam noteFontColor #F1F7FF
+skinparam packageBackgroundColor #122237
+skinparam packageBorderColor #60A5FA
+skinparam packageFontColor #93C5FD
+skinparam actorBorderColor #67E8F9
+skinparam actorFontColor #E7F5FF
+skinparam usecaseBackgroundColor #163C4A
+skinparam usecaseBorderColor #67E8F9
+skinparam usecaseFontColor #F3FAFF
+skinparam classBackgroundColor #18364F
+skinparam classBorderColor #60A5FA
+skinparam classFontColor #F1F7FF
+skinparam classAttributeFontColor #D9EAFE
+skinparam classStereotypeFontColor #93C5FD
+skinparam classFontStyle bold
+skinparam componentBackgroundColor #173E4A
+skinparam componentBorderColor #67E8F9
+skinparam componentFontColor #F2F9FF
+skinparam rectangleBackgroundColor #1A344D
+skinparam rectangleBorderColor #60A5FA
+skinparam rectangleFontColor #EAF6FF
+skinparam databaseBackgroundColor #40304D
+skinparam databaseBorderColor #C084FC
+skinparam databaseFontColor #F6EAFE
+skinparam nodeBackgroundColor #18364F
+skinparam nodeBorderColor #60A5FA
+skinparam nodeFontColor #EAF6FF
+skinparam artifactBackgroundColor #174A43
+skinparam artifactBorderColor #5EEAD4
+skinparam artifactFontColor #F0FDFA
+skinparam activityBackgroundColor #163C4A
+skinparam activityBorderColor #67E8F9
+skinparam activityFontColor #F0FAFF
+skinparam activityDiamondBackgroundColor #4B3651
+skinparam activityDiamondBorderColor #C084FC
+skinparam activityDiamondFontColor #FAF0FF
+skinparam activityStartColor #5EEAD4
+skinparam activityEndColor #5EEAD4
+skinparam stateBackgroundColor #1B3C52
+skinparam stateBorderColor #7DD3FC
+skinparam stateFontColor #EAF6FF
+skinparam stateStartColor #5EEAD4
+skinparam stateEndColor #5EEAD4
+skinparam sequenceParticipantBorderColor #7DD3FC
+skinparam sequenceParticipantBackgroundColor #163C4A
+skinparam sequenceParticipantFontColor #F3FAFF
+skinparam sequenceLifeLineBorderColor #5D85AA
+skinparam sequenceArrowColor #7DD3FC
+skinparam sequenceArrowFontColor #E8F3FF
+skinparam sequenceGroupBorderColor #A78BFA
+skinparam sequenceGroupHeaderFontColor #E9D5FF
+skinparam sequenceGroupBackgroundColor #20324B
+skinparam sequenceDividerBackgroundColor #24384F
+skinparam sequenceDividerFontColor #E8F3FF
+skinparam responseMessageBelowArrow true
+skinparam entityBackgroundColor #18364F
+skinparam entityBorderColor #60A5FA
+skinparam entityFontColor #EAF6FF
+skinparam interfaceBackgroundColor #174A43
+skinparam interfaceBorderColor #5EEAD4
+skinparam interfaceFontColor #E8F3FF
+skinparam legendBackgroundColor #20324B
+skinparam legendBorderColor #A78BFA
+skinparam legendFontColor #F1F7FF
+
 title KanbanFlow Release and Upgrade Readiness Gates
 start
-:Identify operation, actual target, candidate, and authorized scope;
-:Assess verification, runtime, schema, configuration, and recovery;
+:Identify operation, actual target, candidate, and authorized scope; <<#1D4060>>
+:Assess verification, runtime, schema, configuration, and recovery; <<#1D4060>>
 if (Required gates satisfied?) then (yes)
- :Record any separately requested source/tag publication;
- :Apply assessed runtime/service changes when authorized;
- :Observe running identity and scoped smoke criteria;
+ :Record any separately requested source/tag publication; <<#174A43>>
+ :Apply assessed runtime/service changes when authorized; <<#1D4060>>
+ :Observe running identity and scoped smoke criteria; <<#1D4060>>
  if (Material failure or acceptance gap?) then (yes)
-  :Contain and preserve resulting state/diagnostics;
-  :Assess forward correction or compatible rollback/restore;
-  :Reverify corrected runtime and disclose residual impact;
+  :Contain and preserve resulting state/diagnostics; <<#1D4060>>
+  :Assess forward correction or compatible rollback/restore; <<#51402C>>
+  :Reverify corrected runtime and disclose residual impact; <<#1D4060>>
  else (no)
-  :Record observed acceptance and remaining limits;
+  :Record observed acceptance and remaining limits; <<#174A43>>
  endif
 else (no)
- :Keep operation pending with explicit missing evidence;
+ :Keep operation pending with explicit missing evidence; <<#51402C>>
 endif
-:Record distinct publication/runtime/recovery outcomes;
-:Link closeout and maintenance follow-up;
+:Record distinct publication/runtime/recovery outcomes; <<#174A43>>
+:Link closeout and maintenance follow-up; <<#1D4060>>
 stop
 @enduml
 ```

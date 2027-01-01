@@ -1,20 +1,20 @@
 @startuml
-skinparam backgroundColor #0B1728
+skinparam backgroundColor #0B1422
 skinparam defaultFontName DejaVu Sans
 skinparam defaultFontColor #E8F0FB
 skinparam defaultFontSize 16
 skinparam shadowing false
-skinparam ArrowColor #A6BED9
-skinparam ArrowFontColor #D3E5FA
+skinparam ArrowColor #7DD3FC
+skinparam ArrowFontColor #DCEBFA
 skinparam ArrowThickness 1.8
-skinparam titleFontColor #F4F7FF
+skinparam titleFontColor #67E8F9
 skinparam titleFontSize 25
 skinparam noteBackgroundColor #24354A
 skinparam noteBorderColor #F3BD70
 skinparam noteFontColor #F4E7CE
 skinparam packageBackgroundColor #112239
 skinparam packageBorderColor #5E7BA0
-skinparam packageFontColor #F4F7FF
+skinparam packageFontColor #67E8F9
 skinparam componentStyle uml2
 skinparam componentBackgroundColor #18334B
 skinparam componentBorderColor #75D5E9
