@@ -1,5 +1,13 @@
 # KanbanFlow Documentation
 
+## Interactive Prototype / Demo
+
+**[Open the live Interactive Prototype / Demo](https://farhad-v.github.io/Web-KanbanFlow/)**
+
+[![Clickable populated KanbanFlow board preview](prototype/screenshots/board-light.jpg)](https://farhad-v.github.io/Web-KanbanFlow/)
+
+Click the preview or link to start the main prototype with a fictional sample account. [Prototype guide](prototype/README.md).
+
 > **Policy amendment (2026-10-10):** Membership mutations are now owner-only; DEC-003/PB-001's bypass is fixed. Current guidance below reflects this rule; historical records retain their original scope. See [QA corrections](SDLC/06-Testing/Reference/qa-corrections-2026-10-10.md) for the selected rule and regression evidence.
 
 Start here to find KanbanFlow's product definition, delivery guidance, planning records, and release evidence. For installation and the local demo, use the [local setup and troubleshooting](SDLC/07-Deployment-Release/Reference/local-setup.md). For the recorded change history, use the [changelog](../CHANGELOG.md).
@@ -13,7 +21,7 @@ The top-level documentation follows the eight-phase portfolio standard. [Documen
 | Understand the problem, goals, and product boundaries | [Project Definition](SDLC/01-Project-Planning/Reference/Project-Definition/README.md) |
 | Choose work and resolve priorities or policy questions | [Project Management](SDLC/01-Project-Planning/Reference/Project-Management/README.md) |
 | Install the actual application | [Local setup](SDLC/07-Deployment-Release/Reference/local-setup.md) |
-| Explore the visual design and fixture-based workflow | [Interactive prototype and design system](prototype/README.md) |
+| Explore the visual design and fixture-based workflow | **[Live Interactive Prototype / Demo](https://farhad-v.github.io/Web-KanbanFlow/)** · [Prototype guide](prototype/README.md) |
 | Follow development, testing, and maintenance guidance | [SDLC](SDLC/README.md) |
 | Plan and review an agreed sprint | [Sprints](SDLC/05-Implementation/Reference/Sprints/README.md) |
 | Prepare or inspect a version and its verification | [Releases](SDLC/07-Deployment-Release/Release-History/README.md) |

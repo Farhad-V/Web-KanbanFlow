@@ -1,16 +1,18 @@
 # KanbanFlow
 
-## Interactive Prototype
+## Interactive Prototype / Demo
 
-| Sign in · sample roles | Delivery board · populated workspace |
-| --- | --- |
-| [![KanbanFlow sign-in with four sample roles](docs/prototype/screenshots/login.jpg)](https://farhad-v.github.io/Web-KanbanFlow/) | [![KanbanFlow delivery board with sample tasks, WIP and columns](docs/prototype/screenshots/board-light.jpg)](docs/prototype/screenshots/board-light.jpg) |
+**[Open the live Interactive Prototype / Demo](https://farhad-v.github.io/Web-KanbanFlow/)**
 
-![Technology skills: PHP, Laravel, Sanctum, MySQL, REST API, PHPUnit, React, TypeScript, Tailwind CSS, TanStack Query, dnd-kit, GitHub Actions](docs/prototype/technology-skills.svg)
+[![Clickable KanbanFlow delivery-board preview showing realistic sample tasks, WIP and columns](docs/prototype/screenshots/board-light.jpg)](https://farhad-v.github.io/Web-KanbanFlow/)
+
+Click the preview or the link above to open the main interactive prototype. Choose a sample account on the sign-in screen and select **Sign in**.
 
 *Browser-only prototype using illustrative data, not a deployed application.*
 
-**[Open the live interactive prototype](https://farhad-v.github.io/Web-KanbanFlow/)** · [Prototype guide](docs/prototype/README.md) · [Design system](docs/prototype/screenshots/design-system.jpg) · [Workspace overview](docs/prototype/screenshots/workspace.jpg) · [Dark mode](docs/prototype/screenshots/board-dark.jpg) · [Mobile](docs/prototype/screenshots/board-mobile.jpg)
+[Prototype guide](docs/prototype/README.md) · [Sign-in screenshot](docs/prototype/screenshots/login.jpg) · [Workspace overview](docs/prototype/screenshots/workspace.jpg) · [Dark mode](docs/prototype/screenshots/board-dark.jpg) · [Mobile](docs/prototype/screenshots/board-mobile.jpg) · [Design system](docs/prototype/screenshots/design-system.jpg)
+
+![Technology skills: PHP, Laravel, Sanctum, MySQL, REST API, PHPUnit, React, TypeScript, Tailwind CSS, TanStack Query, dnd-kit, GitHub Actions](docs/prototype/technology-skills.svg)
 
 KanbanFlow is a full-stack collaboration application for managing projects and tracking work through configurable Kanban boards.
 
