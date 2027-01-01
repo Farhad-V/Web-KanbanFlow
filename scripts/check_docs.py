@@ -19,8 +19,11 @@ from pathlib import Path
 
 
 REPO = "Farhad-V/Web-KanbanFlow"
-RELEASE_INDEX = "docs/Releases/README.md"
+RELEASE_INDEX = "docs/SDLC/07-Deployment-Release/Release-History/README.md"
 DOCS_INDEX = "docs/README.md"
+
+# Canonical portfolio layout: phase names and numbered deliverables match the approved eight-phase structure.
+CANONICAL_DELIVERABLES = {'01-Project-Planning': ['01-(PC)-Project-Charter.md', '02-(SS-WBS)-Scope-Statement-and-Work-Breakdown-Structure.md', '03-(SBP)-Schedule-and-Budget-Plan.md', '04-(RQCP)-Risk-Quality-and-Communication-Plan.md'], '02-Requirements-Engineering': ['01-(BRS)-Business-Requirements-Specification.md', '02-(StRS)-Stakeholder-Requirements-Specification.md', '03-(SyRS)-System-Requirements-Specification.md', '04-(SRS)-Software-Requirements-Specification.md', '05-(RTM)-Requirements-Traceability-Matrix.md', '06-(PB)-Product-Backlog.md'], '03-System-Analysis': ['01-(FS)-Feasibility-Study.md', '02-(CSA)-Current-System-Analysis.md', '03-(PDM)-Process-and-Data-Models.md', '04-(SP)-System-Proposal.md'], '04-System-Design': ['01-(HLD)-High-Level-Design.md', '02-(LLD)-Low-Level-Design.md', '03-(UX)-User-Experience-Design.md', '04-(UI)-User-Interface-Design.md'], '05-Implementation': ['01-(BFD)-Backend-Foundation-and-Data.md', '02-(BE)-Backend-Features.md', '03-(UIF)-UI-Foundation.md', '04-(FE)-Frontend-Features.md'], '06-Testing': ['01-(PI)-Planning-and-Integration.md', '02-(SA)-System-and-Acceptance.md', '03-(PS)-Performance-and-Security.md', '04-(UX)-User-Experience.md'], '07-Deployment-Release': ['01-(PP)-Production-Preparation.md', '02-(RP)-Release-Planning.md', '03-(PR)-Production-Release.md', '04-(GLH)-Go-Live-and-Handover.md'], '08-Maintenance-Evolution': ['01-(MR)-Monitoring-and-Reliability.md', '02-(CP)-Corrective-and-Preventive.md', '03-(SI)-Support-and-Incidents.md', '04-(AI)-Adaptive-and-Improvements.md']}
 VERSION = re.compile(r"v(\d+)\.(\d+)\.(\d+)\Z")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 # Repository links use inline destinations or reference definitions. Allow angle
@@ -246,16 +249,40 @@ def release_errors(index, docs_index, tags, tracked, published=None):
     for version, _ in rows:
         if version not in versions:
             errors.append(f"indexed version has no Git tag: {version}")
-        path = f"docs/Releases/{version}.md"
+        path = f"docs/SDLC/07-Deployment-Release/Release-History/{version}.md"
         if path not in tracked:
             errors.append(f"indexed version missing tracked record: {path}")
         row = next(line for line in index.splitlines() if re.match(rf"^\|\s*{re.escape(version)}\s*\|", line))
         if f"]({version}.md)" not in row or f"](https://github.com/{REPO}/releases/tag/{version})" not in row:
             errors.append(f"release row {version} lacks canonical local record or GitHub publication reference")
-        if f"](Releases/{version}.md)" not in docs_index:
+        if f"](SDLC/07-Deployment-Release/Release-History/{version}.md)" not in docs_index:
             errors.append(f"documentation index lacks local record link for {version}")
     if published is not None and indexed != published:
         errors.append(f"published stable release index differs from GitHub (index: {indexed}; GitHub: {published})")
+    return errors
+
+
+
+def layout_errors(tracked):
+    """Keep the canonical documentation entry points and numbered phase files unambiguous."""
+    errors = []
+    top = {p.split('/')[1] for p in tracked if p.startswith('docs/') and len(p.split('/')) > 1}
+    expected = {"README.md", "diagram-guide.md", "SDLC", "prototype"}
+    if top != expected:
+        errors.append(f"documentation entry-point layout differs: {sorted(top ^ expected)}")
+    sdlc = {p.split('/')[2] for p in tracked if p.startswith('docs/SDLC/') and len(p.split('/')) > 2}
+    expected_sdlc = set(CANONICAL_DELIVERABLES) | {"README.md", "DELIVERABLES.md"}
+    if sdlc != expected_sdlc:
+        errors.append(f"canonical SDLC phase layout differs: {sorted(sdlc ^ expected_sdlc)}")
+    for phase, documents in CANONICAL_DELIVERABLES.items():
+        prefix = f"docs/SDLC/{phase}/"
+        expected_paths = {prefix + name for name in documents}
+        actual = {p for p in tracked if p.startswith(prefix) and "/" not in p[len(prefix):]
+                  and re.match(r"^\d{2}-\(", p[len(prefix):])}
+        if actual != expected_paths:
+            errors.append(f"{phase}: numbered deliverable paths differ: {sorted(actual ^ expected_paths)}")
+        if prefix + "README.md" not in tracked:
+            errors.append(f"{phase}: missing phase index")
     return errors
 
 
@@ -269,7 +296,7 @@ def main(argv=None):
     directories.update(str(parent) for path in tracked for parent in Path(path).parents)
     markdown = {path: markdown_parts(read_markdown(root, path)) for path in sorted(tracked) if path.lower().endswith(".md")}
     text_by_path = {path: visible for path, (visible, _) in markdown.items()}
-    errors = []
+    errors = layout_errors(tracked)
     link_count = inline_count = preview_count = 0
     for path, (visible, blocks) in markdown.items():
         source_links = []

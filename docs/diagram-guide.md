@@ -14,7 +14,7 @@ docs/<category>/
     <document>.png
 ```
 
-Most topic documents use the document basename for the diagram files. Existing SDLC guides use names such as `workflow.puml` and `lifecycle.puml`; preserve meaningful existing names and update all references when renaming. Milestone diagrams stay inside `Project-Management/Milestones/diagrams/`.
+Most topic documents use the document basename for the diagram files. Existing SDLC guides use names such as `workflow.puml` and `lifecycle.puml`; preserve meaningful existing names and update all references when renaming. Canonical phase diagram folders use `Diagrams/` for phases 1–6 and `diagrams/` for phases 7–8; older supporting records preserve their nested diagram pairs. Milestone diagrams stay with their supporting records in [Planning reference](SDLC/01-Project-Planning/Reference/Project-Management/milestones.md).
 
 For a document in a category folder, use relative links:
 
@@ -59,7 +59,7 @@ Example PowerShell commands, run from the repository root after replacing the JA
 ```powershell
 $plantumlJar = 'C:\tools\plantuml.jar'
 java -jar $plantumlJar -version
-java -jar $plantumlJar -Playout=smetana -tpng docs/diagrams/diagram-guide.puml
+java -jar $plantumlJar -Playout=smetana -tpng docs/SDLC/04-System-Design/Diagrams/Documentation-Index/diagram-guide.puml
 ```
 
 The PNG is written next to its `.puml` source. Smetana supports the diagrams used here without a separate Graphviz installation. If a chosen diagram needs a different layout engine, record that dependency and validate its output. Rendering success verifies syntax and generation, not the truth of the diagram's content.
@@ -119,15 +119,15 @@ Mermaid can be used for small diagrams where native GitHub rendering is useful, 
 ## Related documentation
 
 - [Documentation index](README.md)
-- [Documentation traceability](Project-Management/documentation-traceability.md)
-- [Release verification template](Releases/verification-template.md)
-- [Release checklist](Releases/release-checklist.md)
+- [Documentation traceability](SDLC/01-Project-Planning/Reference/Project-Management/documentation-traceability.md)
+- [Release verification template](SDLC/07-Deployment-Release/Release-History/verification-template.md)
+- [Release checklist](SDLC/07-Deployment-Release/Release-History/release-checklist.md)
 
 ## Diagram maintenance workflow
 
-![KanbanFlow diagram authoring and review workflow](diagrams/diagram-guide.png)
+![KanbanFlow diagram authoring and review workflow](SDLC/04-System-Design/Diagrams/Documentation-Index/diagram-guide.png)
 
-[PlantUML source](diagrams/diagram-guide.puml)
+[PlantUML source](SDLC/04-System-Design/Diagrams/Documentation-Index/diagram-guide.puml)
 
 ```plantuml
 @startuml

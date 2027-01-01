@@ -3,7 +3,7 @@ import struct
 import unittest
 import zlib
 
-from check_docs import (anchors, check_link, links, markdown_parts, preview_matches, release_errors)
+from check_docs import (CANONICAL_DELIVERABLES, layout_errors, anchors, check_link, links, markdown_parts, preview_matches, release_errors)
 
 
 class MarkdownTests(unittest.TestCase):
@@ -41,6 +41,32 @@ Alice -> Bob
         self.assertIn("missing Markdown anchor", check_link("docs/Guide.md", "a%20file.md#other", tracked, directories, contents))
         self.assertIn("missing", check_link("docs/Guide.md", "../../outside.md", tracked, directories, contents))
         self.assertIn("missing", check_link("docs/Guide.md", "https://github.com/Farhad-V/Web-KanbanFlow/blob/main/old/MILESTONE_5.md", tracked, directories, contents))
+
+
+class LayoutTests(unittest.TestCase):
+    def canonical(self):
+        tracked = {"docs/README.md", "docs/diagram-guide.md", "docs/prototype/index.html",
+                   "docs/SDLC/README.md", "docs/SDLC/DELIVERABLES.md"}
+        for phase, files in CANONICAL_DELIVERABLES.items():
+            tracked.add(f"docs/SDLC/{phase}/README.md")
+            tracked.update(f"docs/SDLC/{phase}/{name}" for name in files)
+        return tracked
+
+    def test_exact_canonical_phase_layout(self):
+        tracked = self.canonical()
+        tracked.add("docs/SDLC/06-Testing/Reference/test-evidence.md")
+        self.assertEqual(layout_errors(tracked), [])
+
+    def test_missing_or_duplicate_canonical_structure(self):
+        tracked = self.canonical()
+        path = "docs/SDLC/01-Project-Planning/01-(PC)-Project-Charter.md"
+        tracked.remove(path)
+        tracked.add("docs/SDLC/01-planning/01-(PC)-Project-Charter.md")
+        tracked.add("docs/visual-preview/index.html")
+        errors = layout_errors(tracked)
+        self.assertTrue(any("entry-point layout" in error for error in errors))
+        self.assertTrue(any("SDLC phase layout" in error for error in errors))
+        self.assertTrue(any("numbered deliverable paths" in error for error in errors))
 
 
 class DiagramTests(unittest.TestCase):
@@ -81,15 +107,15 @@ class ReleaseTests(unittest.TestCase):
 
 | v1.1.0 | 2026-10-07 | Existing | [Local record](v1.1.0.md) · [GitHub release](https://github.com/Farhad-V/Web-KanbanFlow/releases/tag/v1.1.0) |
 '''
-        navigation = "| 1.1.0 | [Record](Releases/v1.1.0.md) |"
+        navigation = "| 1.1.0 | [Record](SDLC/07-Deployment-Release/Release-History/v1.1.0.md) |"
         tags = ["v0.1.0", "v1.1.0", "v1.2.0"]
-        tracked = {"docs/Releases/v1.1.0.md", "docs/Releases/v1.2.0.md"}
+        tracked = {"docs/SDLC/07-Deployment-Release/Release-History/v1.1.0.md", "docs/SDLC/07-Deployment-Release/Release-History/v1.2.0.md"}
         published = {"v1.1.0": "2026-10-07", "v1.2.0": "2026-10-11"}
         stale = release_errors(index, navigation, tags, tracked, published)
         self.assertTrue(any("latest source tag" in error for error in stale))
         self.assertTrue(any("differs from GitHub" in error for error in stale))
         fixed = index.replace("[v1.1.0](v1.1.0.md)", "[v1.2.0](v1.2.0.md)") + "| v1.2.0 | 2026-10-11 | New | [Local record](v1.2.0.md) · [GitHub release](https://github.com/Farhad-V/Web-KanbanFlow/releases/tag/v1.2.0) |\n"
-        navigation += "\n| 1.2.0 | [Record](Releases/v1.2.0.md) |"
+        navigation += "\n| 1.2.0 | [Record](SDLC/07-Deployment-Release/Release-History/v1.2.0.md) |"
         self.assertEqual(release_errors(fixed, navigation, tags, tracked, published), [])
         self.assertTrue(release_errors(fixed, navigation, tags, tracked, {**published, "v1.2.0": "2026-10-12"}))
 

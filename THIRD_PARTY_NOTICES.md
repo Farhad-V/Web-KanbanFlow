@@ -11,4 +11,4 @@ unchanged except for the first-party npm root package license metadata.
 This licensing change applies to the current project distribution. It does
 not revoke permissions previously granted for copies distributed under the
 MIT License or another license, nor does it rewrite historical release records
-or terms of earlier distributed copies. See the [release history](docs/Releases/README.md).
+or terms of earlier distributed copies. See the [release history](docs/SDLC/07-Deployment-Release/Release-History/README.md).
